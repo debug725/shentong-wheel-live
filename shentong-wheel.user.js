@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         神童独轮车
 // @namespace    urn:shentong-wheel:live
-// @version      2.1.0
+// @version      2.1.1
 // @description  从当前直播话题生成原创弹幕，拖动摇杆混合控制欲、糖与嘉豪。支持自选 AI 接口、联网查询和发送前检查。
 // @match        https://live.bilibili.com/*
 // @noframes
@@ -74,8 +74,8 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
   const axisKeys = ['control','sugar','tech'];
   const descriptions = [
     '先替主播排好顺序，再盯着下一步。例「手先松开，等它停稳，谁让你现在按了」',
-    '一本正经地直问，逻辑故意跨一格。例「那我把耳机摘了，你还算爆麦吗」',
-    '抠一个细节就开始纠正，顺嘴多解释半句。例「你调的是音量啊，录进去就破了，小声也破」'
+    '一本正经地直问，逻辑故意跨一格；和嘉豪混合时也能把排场说成常识。例「那我把耳机摘了，你还算爆麦吗」',
+    '抠一个细节就开始纠正，顺嘴多解释半句；混糖时也会轻描淡写地显摆。例「你调的是音量啊，录进去就破了，小声也破」'
   ];
   const instructions = [
     '直接接管眼前一个小动作：截住当下动作，把下一步具体排好；或者揪着刚发生的结果追一句。像自己在边上盯操作。能省主语就省，“先…，…再…”也可以倒过来。避免温柔提醒、泛泛劝告和无来由的训斥。只有主播主动提到预约或已有医嘱才可提醒照原安排，不诊断或更改用药。',
@@ -88,6 +88,11 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
     ['那我把计时器暂停，面是不是就煮不老了','背景都虚了，那我擦屏幕还有用吗'],
     ['你改的是字号啊，字变大了，纸又没变宽','这叫回弹，按到底是按到底，弹回来是另一回事啊']
   ];
+  const boastExamples = ['这点库存，在我那个存档都算样品','店要是我开的，会员卡都算员工证'];
+  function useBoastStyle(weights,lead,topic){
+    return lead!==0 && Math.min(weights[1],weights[2])>=0.2
+      && /价格|价钱|便宜|贵|预算|学费|留学|出国|出差|开店|经营|做生意|公司|企业|买|花钱|折扣|零花钱|会员|账单|租金|库存|装修|仓库|金币|攒钱|资源|家底|排场/u.test(topic);
+  }
   const vertices = [[.20,.78],[.50,.18],[.80,.78]];
   const equal = () => [1/3,1/3,1/3];
   const saved = GM_getValue('mix-v2',null);
@@ -398,8 +403,12 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
   }
   const trimFaces=s=>norm(s).replace(/\[(?:花|捂脸)\]/gu,'').trim();
   const sentenceChunks=s=>s.match(/[^。！？!?…]+[。！？!?…]*|[。！？!?…]+/gu)||[s];
+  function boastDelivery(s){
+    return /(?:我家|我们家|我爸妈|我爸|我妈|我那(?:个|边)|搁我|换我|要是我|在我|我的存档).{0,24}(?:开(?:的|店|公司)|企业|生意|老板|员工|花了|出国|留学|买|包下|才算|都算|起步|标配|零头|按.{1,5}算)/u.test(s);
+  }
   function inferFace(s){
     if(/又|翻车|忘了|尴尬|完了|绷不住|怎么还|怎么又|失误|手滑|没按|按错|谁让|早说/u.test(s))return face;
+    if(boastDelivery(s))return rose;
     if(/难道|算不算|是不是|那我|那你|那不就|也算|两回事|严格|这叫|相当于|拿捏|佩服|还真|厉害|[吗嘛][？?]?$|[？?]$/u.test(s))return rose;
     return face;
   }
@@ -592,7 +601,7 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
     [/吗|么|难道|是不是|那我|那你|那不就|凭啥|算不算|[?？]/u,/等于|也算|算.{0,8}吗|那.{2,16}就|怎么还|到底/u],
     [/这叫|算是|说的是|你.{1,5}的是|其实|严格|准确|不是.{1,14}是|和.{1,12}两回事/u,/因为|才会|所以|一.{1,6}就|越.{1,8}越|相当于|也得|照样|也还是/u]
   ];
-  function pickDraft(raw,lead,previous,c,cap){
+  function pickDraft(raw,lead,previous,c,cap,boastStyle){
     let choices;
     try{choices=jsonObject(raw)?.drafts;}catch{/* Some compatible models return one plain line. */}
     if(!Array.isArray(choices)){
@@ -606,8 +615,9 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
       const t=trimFaces(rawText);
       const endings=Array.isArray(value?.endings)?value.endings.slice(0,sentenceChunks(t).length).map(v=>[rose,face].includes(v)?v:null):[];
       try{checkLocal(t,c);splitMessage(t,cap);}catch{continue;}
-      if(previous.some(x=>overlap(t,x))||examples.flat().some(x=>overlap(t,x)))continue;
-      const score=gestures[lead].reduce((n,re)=>n+Number(re.test(t))*2,0)
+      if(previous.some(x=>overlap(t,x))||[...examples.flat(),...boastExamples].some(x=>overlap(t,x)))continue;
+      const boastScore=boastStyle && boastDelivery(t) ? 5 : 0;
+      const score=boastScore+gestures[lead].reduce((n,re)=>n+Number(re.test(t))*2,0)
         +Number(/[，,？?]|[啊吗呢嘛吧呀呗]$/u.test(t))
         -Number(/建议您|希望你|加油哦|继续努力|听起来很有趣|温馨提示|从专业角度/u.test(t))*5;
       candidates.push({t,score,endings});
@@ -641,13 +651,16 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
     }
     assertCurrent(s);status('正在生成并检查弹幕…');
     const cap=limit(), mix=styleMessage(s.mix), lead=chooseLead(s.mix);
+    const boastStyle=useBoastStyle(s.mix,lead,topic);
     const instruction='[混合创作] '+policy+' 输出 JSON {"drafts":[{"text":"原创正文","endings":["[花]"]}]}，数组放三条不同备选，最出彩的一条排最前，最终只发一条。每个候选按句号、问号、叹号分句，为每句分别在 endings 里选一个图标：故意抬杠、一本正经地逗人、得意卖弄或带笑夸一句用[花]；局面翻车、自己尴尬、无奈纠错或哭笑不得用[捂脸]。从当下话题和本句态度来选，同一种口吻可选不同图标。正文 text 不含图标。每条都把本轮主属性写足，其他正权重属性只能给它添一笔。三条用不同的起手和落点，不能仅换同义词。抓住眼前一个词或动作开口：打断、反问、抢着纠正都行。口语节奏要明显，可前短后长或长句突然接个两三字的尾巴。逗号处分气，不必每句加句号，不堆叹号，不写服务话术、礼貌总结、段落编号、括号舞台说明或表情。例句只演示怎么说，绝不可复用其中的话题、意象或措辞。不要把个人特征、固定称呼、旧话题、虚构引语或履历塞进来。只可用泛称“主播”或〔主播〕。每个候选独自遵守总字数上限，优先一条装得下，宁可少讲一个细节也不要把语气削平。';
     const previous=lastGenerated.filter(x=>x.room===s.room).map(x=>x.text).slice(-4);
     let resolved,checked,endings,problem='';
     for(let attempt=0;attempt<2;attempt++){
-      const raw=await completion(instruction,{当前话题:topic,现场:c,属性:mix,本轮主属性:labels[lead],原创句式示意:examples[lead],单条字符上限:cap,总字符上限:cap*3,可用背景资料:facts,避免重复:previous,重写提示:problem});assertCurrent(s);
+      const raw=await completion(instruction,{当前话题:topic,现场:c,属性:mix,本轮主属性:labels[lead],原创句式示意:examples[lead],...(boastStyle?{
+        混合口吻:'糖和嘉豪都要听得出来：把不寻常的排场当日常，抢着拿自己的标准回答一个没人问的问题。三个候选里试一条短陈述，口气平，句末用[花]。从现场正在计较的价钱、资源或待遇里挑一个细节显摆，可借游戏内身份、当场设想或夸张比较。别替真人编家境、学历或花销。其他候选照常。',
+        混合句式示意:boastExamples}:{}),单条字符上限:cap,总字符上限:cap*3,可用背景资料:facts,避免重复:previous,重写提示:problem});assertCurrent(s);
       try{
-        const choice=pickDraft(raw,lead,previous,c,cap);
+        const choice=pickDraft(raw,lead,previous,c,cap,boastStyle);
         checked=choice.t;endings=choice.endings;
         const planned=splitMessage(checked,cap,endings);
         await review(checked,topic,c,planned,facts);assertCurrent(s);
