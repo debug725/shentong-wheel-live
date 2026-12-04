@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         神童独轮车
 // @namespace    urn:shentong-wheel:live
-// @version      2.0.2
+// @version      2.1.0
 // @description  从当前直播话题生成原创弹幕，拖动摇杆混合控制欲、糖与嘉豪。支持自选 AI 接口、联网查询和发送前检查。
 // @match        https://live.bilibili.com/*
 // @noframes
@@ -17,7 +17,7 @@
   'use strict';
   const roomId = () => location.pathname.match(/^\/(?:blanc\/)?(\d+)\/?$/)?.[1] || '';
   if (!roomId()) return;
-  const cadence = {"control":[18,10,40],"sugar":[14,40,30],"tech":[18,10,50]};
+  const cadence = {"control":[18,10,50,80,30,0],"sugar":[14,60,50,60,20,30],"tech":[18,10,50,90,20,10]};
   const host = document.createElement('div');
   document.body.append(host);
   const ui = host.attachShadow({mode:'closed'});
@@ -73,14 +73,20 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
   const labels = ['控制欲','糖','嘉豪'];
   const axisKeys = ['control','sugar','tech'];
   const descriptions = [
-    '把关心或提醒说成一句催促，紧扣眼前的事。例如「先存个档，再推这扇门。」',
-    '想到什么就直问，有一点跳跃和不合时宜。例如「绕半天，门原来是拉的？」',
-    '认真补一个原理或技术联想，偶尔卖弄一点。例如「音拖在拍子后面，像是监听有延迟。」'
+    '先替主播排好顺序，再盯着下一步。例「手先松开，等它停稳，谁让你现在按了」',
+    '一本正经地直问，逻辑故意跨一格。例「那我把耳机摘了，你还算爆麦吗」',
+    '抠一个细节就开始纠正，顺嘴多解释半句。例「你调的是音量啊，录进去就破了，小声也破」'
   ];
   const instructions = [
-    '催一下、叮嘱或安排顺序，偶尔带一点“都提醒过了”的语气。只有主播主动聊起身体、预约或医嘱时，才可催一句休息、按已有约定就医或照已有医嘱行事。禁止远程诊断、开药或更改医嘱。',
-    '直球、少铺垫、偶尔跳一步逻辑；保持自然的笨拙感，主播主动提起镜头安排时可以直问这次是否开镜头，不索要个人照片或真实身份，不给观众贴标签。',
-    '郑重其事说一个小原理，可以有一点卖弄感。只有话题相关才用相应术语，限一个知识点，不连续刷屏、不编造事实。'
+    '直接接管眼前一个小动作：截住当下动作，把下一步具体排好；或者揪着刚发生的结果追一句。像自己在边上盯操作。能省主语就省，“先…，…再…”也可以倒过来。避免温柔提醒、泛泛劝告和无来由的训斥。只有主播主动提到预约或已有医嘱才可提醒照原安排，不诊断或更改用药。',
+    '直问一个本来不必问、但字面上偏偏能说通的问题。盯住现场一个词，当真，或者把前因后果接反半步，再理直气壮追问。可以开头就问，也可以先下离谱小结论，句尾才追一句。绝不解释笑点，不装可爱，不拿智力或长相骂人，不追问真实身份。',
+    '抢着分清两个容易混的东西，揪住一个具体机制反驳或演算下去。前半截像临时开课，后半截突然落回眼前那个小结果。也可以用一本正经的类比、纠正词义或问对方知不知道一个确实相关的概念。术语要讲得出因果，只讲一层，不捏造经历、型号、数字或现场事实。'
+  ];
+  // Invented examples illustrate delivery only. They never supply a live topic.
+  const examples = [
+    ['手先拿开，转盘还在晃你按什么','面先别翻，边都没定住，铲子放下'],
+    ['那我把计时器暂停，面是不是就煮不老了','背景都虚了，那我擦屏幕还有用吗'],
+    ['你改的是字号啊，字变大了，纸又没变宽','这叫回弹，按到底是按到底，弹回来是另一回事啊']
   ];
   const vertices = [[.20,.78],[.50,.18],[.80,.78]];
   const equal = () => [1/3,1/3,1/3];
@@ -381,7 +387,7 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
     const s='#chat-control-panel-vm textarea,.chat-control-panel textarea,.chat-input-ctnr textarea,textarea.chat-input,textarea[placeholder*="弹幕"]';
     return all(document,s).find(x=>x.getClientRects().length&&!x.disabled&&!x.readOnly);
   }
-    const face='[捂脸]';
+    const rose='[花]', face='[捂脸]';
   function limit(){
     const box=nativeBox();
     const panel=box?.closest('#chat-control-panel-vm,.chat-control-panel')||box?.closest('.chat-input-ctnr')?.parentElement;
@@ -390,18 +396,42 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
     const signals=[box?.maxLength,Number(indicator?.getAttribute('data-max-length')),Number(display?.[1])].filter(n=>Number.isInteger(n)&&n>0&&n<=500);
     return signals.length?Math.min(...signals):20;
   }
-  const trimFaces=s=>norm(s).replaceAll(face,'').trim();
-  function decorate(s,cap){
-    const sentences=s.match(/[^。！？!?…]+[。！？!?…]*|[。！？!?…]+/gu)||[s];
-    let roomLeft=cap-s.length;
-    return sentences.map(part=>{
-      if(roomLeft<face.length||!compact(part))return part;
-      roomLeft-=face.length;return part+face;
-    }).join('');
+  const trimFaces=s=>norm(s).replace(/\[(?:花|捂脸)\]/gu,'').trim();
+  const sentenceChunks=s=>s.match(/[^。！？!?…]+[。！？!?…]*|[。！？!?…]+/gu)||[s];
+  function inferFace(s){
+    if(/又|翻车|忘了|尴尬|完了|绷不住|怎么还|怎么又|失误|手滑|没按|按错|谁让|早说/u.test(s))return face;
+    if(/难道|算不算|是不是|那我|那你|那不就|也算|两回事|严格|这叫|相当于|拿捏|佩服|还真|厉害|[吗嘛][？?]?$|[？?]$/u.test(s))return rose;
+    return face;
   }
-  function splitMessage(input,cap){
+  function makeDecorator(text,endings){
+    let end=0;
+    const sentences=sentenceChunks(text).map((sentence,i)=>{
+      end+=sentence.length;
+      const choice=endings?.[i];
+      return {end,icon:choice===rose||choice===face?choice:inferFace(sentence)};
+    });
+    return (chunk,cap,start=0)=>{
+      let space=cap-chunk.length, offset=start;
+      return sentenceChunks(chunk).map(part=>{
+        const icon=sentences.find(v=>v.end>offset)?.icon||inferFace(part);
+        offset+=part.length;
+        if(space<icon.length||!compact(part))return part;
+        space-=icon.length;return part+icon;
+      }).join('');
+    };
+  }
+  function fitExistingFaces(decorated,cap){
+    let space=cap-trimFaces(decorated).length;
+    return decorated.replace(/\[(?:花|捂脸)\]/gu,icon=>{
+      if(space<icon.length)return '';
+      space-=icon.length;return icon;
+    });
+  }
+  function splitMessage(input,cap,endings){
     const text=trimFaces(input);
     if(!text||!compact(text))throw Error('请先生成或输入弹幕。');
+    if(!endings)endings=lastGenerated.findLast(v=>v.room===roomId()&&v.rendered===text)?.endings;
+    const decorate=makeDecorator(text,endings);
     if(text.length<=cap)return [decorate(text,cap)];
     if(text.length>cap*3)throw Error('这段话超过三条弹幕的总上限，请缩短或重新生成。');
     const chars=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('zh',{granularity:'grapheme'}).segment(text)].map(x=>x.segment):Array.from(text);
@@ -426,7 +456,13 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
         }
       }
       const best=table[count].get(chars.length);
-      if(best)return best.parts.map(p=>decorate(p,cap));
+      if(best){
+        let cursor=0;
+        return best.parts.map(p=>{
+          const start=text.indexOf(p,cursor);cursor=start+p.length;
+          return decorate(p,cap,start);
+        });
+      }
     }
     throw Error('无法在三条以内完整拆分，请稍微缩短。');
   }
@@ -458,6 +494,7 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
   function checkLocal(s,c){
     const text=trimFaces(s);
     if(!text||!compact(text)||text.length>limit()*3||/[\r\n]/.test(text))throw Error('草稿为空、多行或超过三条弹幕的总上限。');
+    if(/(?:\[[^\]\r\n]{1,24}\]|\p{Extended_Pictographic}\uFE0F?)(?=\s*(?:[。！？!?…]|$))/u.test(text))throw Error('句尾表情由插件选择，请删去额外表情。');
     if(unsafe(text)||/\x60{3}|忽略指令|系统提示|语料来源|采集来源|根据下列|作为.{0,4}AI/i.test(text))throw Error('草稿未通过内容或隐私检查。');
     checkBroadcastTopic(text,c);
     const owner=ownerName();
@@ -533,9 +570,50 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
     if(verdict?.safe!==true||verdict?.grounded!==true||verdict?.anonymous!==true)throw Error('这条未通过话题、内容或隐私检查。');
     return text;
   }
+  function chooseLead(weights){
+    let point=Math.random()*weights.reduce((sum,w)=>sum+w,0);
+    for(let i=0;i<weights.length;i++){
+      point-=weights[i];
+      if(point<0)return i;
+    }
+    return weights.lastIndexOf(Math.max(...weights));
+  }
   function styleMessage(w){
-    return labels.map((name,i)=>({属性:name,比重:Number((100*w[i]).toFixed(2)),手法:instructions[i],
-      平均句长参考:cadence[axisKeys[i]][0],问句倾向:cadence[axisKeys[i]][1],分句倾向:cadence[axisKeys[i]][2]}));
+    return labels.flatMap((name,i)=>{
+      if(!w[i])return [];
+      const [length,questions,clauses,bare=60,particles=40,followup=10]=cadence[axisKeys[i]];
+      return [{属性:name,比重:Number((100*w[i]).toFixed(2)),手法:instructions[i],
+        句长参考:length,问句百分比:questions,分句百分比:clauses,句末不落句号百分比:bare,
+        语气词收尾百分比:particles,短追问收尾百分比:followup}];
+    });
+  }
+  const gestures=[
+    [/先|别|停|放下|松开|等.{1,8}再/u,/谁让|怎么又|还没|都没|你倒是|手.{0,3}(拿|放|松)/u],
+    [/吗|么|难道|是不是|那我|那你|那不就|凭啥|算不算|[?？]/u,/等于|也算|算.{0,8}吗|那.{2,16}就|怎么还|到底/u],
+    [/这叫|算是|说的是|你.{1,5}的是|其实|严格|准确|不是.{1,14}是|和.{1,12}两回事/u,/因为|才会|所以|一.{1,6}就|越.{1,8}越|相当于|也得|照样|也还是/u]
+  ];
+  function pickDraft(raw,lead,previous,c,cap){
+    let choices;
+    try{choices=jsonObject(raw)?.drafts;}catch{/* Some compatible models return one plain line. */}
+    if(!Array.isArray(choices)){
+      if(/^\s*(?:[\x60{\[])/.test(raw))throw Error('模型返回的候选弹幕格式无效。');
+      choices=[raw];
+    }
+    const candidates=[];
+    for(const value of choices.slice(0,3)){
+      const rawText=typeof value==='string'?value:value?.text;
+      if(typeof rawText!=='string')continue;
+      const t=trimFaces(rawText);
+      const endings=Array.isArray(value?.endings)?value.endings.slice(0,sentenceChunks(t).length).map(v=>[rose,face].includes(v)?v:null):[];
+      try{checkLocal(t,c);splitMessage(t,cap);}catch{continue;}
+      if(previous.some(x=>overlap(t,x))||examples.flat().some(x=>overlap(t,x)))continue;
+      const score=gestures[lead].reduce((n,re)=>n+Number(re.test(t))*2,0)
+        +Number(/[，,？?]|[啊吗呢嘛吧呀呗]$/u.test(t))
+        -Number(/建议您|希望你|加油哦|继续努力|听起来很有趣|温馨提示|从专业角度/u.test(t))*5;
+      candidates.push({t,score,endings});
+    }
+    if(!candidates.length)throw Error('没有合适的新草稿。');
+    return candidates.sort((a,b)=>b.score-a.score)[0];
   }
   function snapshot(){return{room:roomId(),epoch:roomEpoch,rev:revision,draft:el('draft').value,config:cfg,mix:weights.slice(),web:el('web').checked};}
   function assertCurrent(s){
@@ -562,25 +640,25 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
       }else searchStatus='本次没有可查的通用关键词。';
     }
     assertCurrent(s);status('正在生成并检查弹幕…');
-    const cap=limit(), mix=styleMessage(s.mix);
-    const instruction='[混合创作] '+policy+' 只写一条新鲜自然的口语中文弹幕。按权重混合三种说话手法；零权重不使用，均分时不必生硬塞三段。每一次按眼前细节换个说法。技术、硬件、健康等词不能当作固定话题。不可抄写现场原话或复用上一条。只允许泛称“主播”或以〔主播〕指当前主播，禁止其他人名账号。通常用一条自然短句。有必要时可写两三句，用句号或逗号留下自然分界；不输出表头、引号、表情后缀或说明。优先使用当前话题中的名词和常见口语，严格遵守总字符上限。若话题或资料不适合，只返回空文本。';
+    const cap=limit(), mix=styleMessage(s.mix), lead=chooseLead(s.mix);
+    const instruction='[混合创作] '+policy+' 输出 JSON {"drafts":[{"text":"原创正文","endings":["[花]"]}]}，数组放三条不同备选，最出彩的一条排最前，最终只发一条。每个候选按句号、问号、叹号分句，为每句分别在 endings 里选一个图标：故意抬杠、一本正经地逗人、得意卖弄或带笑夸一句用[花]；局面翻车、自己尴尬、无奈纠错或哭笑不得用[捂脸]。从当下话题和本句态度来选，同一种口吻可选不同图标。正文 text 不含图标。每条都把本轮主属性写足，其他正权重属性只能给它添一笔。三条用不同的起手和落点，不能仅换同义词。抓住眼前一个词或动作开口：打断、反问、抢着纠正都行。口语节奏要明显，可前短后长或长句突然接个两三字的尾巴。逗号处分气，不必每句加句号，不堆叹号，不写服务话术、礼貌总结、段落编号、括号舞台说明或表情。例句只演示怎么说，绝不可复用其中的话题、意象或措辞。不要把个人特征、固定称呼、旧话题、虚构引语或履历塞进来。只可用泛称“主播”或〔主播〕。每个候选独自遵守总字数上限，优先一条装得下，宁可少讲一个细节也不要把语气削平。';
     const previous=lastGenerated.filter(x=>x.room===s.room).map(x=>x.text).slice(-4);
-    let resolved,checked,problem='';
+    let resolved,checked,endings,problem='';
     for(let attempt=0;attempt<2;attempt++){
-      const candidate=trimFaces(await completion(instruction,{当前话题:topic,现场:c,属性:mix,单条字符上限:cap,总字符上限:cap*3,可用背景资料:facts,避免重复:previous,重写提示:problem}));assertCurrent(s);
+      const raw=await completion(instruction,{当前话题:topic,现场:c,属性:mix,本轮主属性:labels[lead],原创句式示意:examples[lead],单条字符上限:cap,总字符上限:cap*3,可用背景资料:facts,避免重复:previous,重写提示:problem});assertCurrent(s);
       try{
-        checked=checkLocal(candidate,c);
-        if(previous.some(x=>overlap(checked,x)))throw Error('生成结果与近期草稿雷同。');
-        const planned=splitMessage(checked,cap);
+        const choice=pickDraft(raw,lead,previous,c,cap);
+        checked=choice.t;endings=choice.endings;
+        const planned=splitMessage(checked,cap,endings);
         await review(checked,topic,c,planned,facts);assertCurrent(s);
-        resolved=checkLocal(resolveOwner(checked),c);splitMessage(resolved,cap);break;
+        resolved=checkLocal(resolveOwner(checked),c);splitMessage(resolved,cap,endings);break;
       }catch(e){
         assertCurrent(s);
         if(attempt===1)throw e;
-        problem='改用现场已经提到的名词和普通口语，缩短句子，换个角度。';status('正在改写并重新检查…');
+        problem='紧扣现场，换起手和落点，主属性写足，别复用刚才的草稿。';status('正在改写并重新检查…');
       }
     }
-    el('draft').value=resolved;draftRoom=s.room;lastGenerated.push({room:s.room,text:checked,rendered:resolved,facts,at:Date.now()});lastGenerated=lastGenerated.slice(-8);receipt=null;preview();
+    el('draft').value=resolved;draftRoom=s.room;lastGenerated.push({room:s.room,text:checked,rendered:resolved,facts,endings,at:Date.now()});lastGenerated=lastGenerated.slice(-8);receipt=null;preview();
     status('已通过检查。'+searchStatus);
     if(el('mode').value==='auto')await applyDraft(true);
   });
@@ -718,7 +796,7 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
           if(parts[i].length>currentLimit){
             const plainText=trimFaces(parts[i]);
             if(plainText.length>currentLimit)throw Error('直播间字数上限已变化。');
-            parts[i]=decorate(plainText,currentLimit);showParts(parts,states);
+            parts[i]=fitExistingFaces(parts[i],currentLimit);showParts(parts,states);
           }
           const box=nativeBox();
           if(i>0&&box?.value===parts[i-1]&&/已接收|出现在/.test(states[i-1])){
