@@ -2,7 +2,7 @@
 
 在 B 站直播间，用三向摇杆调节说话的口吻，再用自己的 AI 接口生成一条跟得上当前话题的弹幕。
 
-[安装用户脚本](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/shentong-wheel.user.js)
+[在 Greasy Fork 安装](https://greasyfork.org/zh-CN/scripts/609048-%E7%A5%9E%E7%AB%A5%E7%8B%AC%E8%BD%AE%E8%BD%A6) · [从 GitHub 安装](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/shentong-wheel.user.js)
 
 ## 使用
 
