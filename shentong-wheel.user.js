@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         神童独轮车
 // @namespace    urn:shentong-wheel:live
-// @version      2.0.0
+// @version      2.0.1
 // @description  从当前直播话题生成原创弹幕，拖动摇杆混合控制欲、糖与嘉豪。支持自选 AI 接口、联网查询和发送前检查。
 // @match        https://live.bilibili.com/*
 // @noframes
@@ -78,8 +78,8 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
     '认真补一个原理或技术联想，偶尔卖弄一点。例如「音拖在拍子后面，像是监听有延迟。」'
   ];
   const instructions = [
-    '催一下、叮嘱或安排顺序，偶尔带一点“都提醒过了”的语气。不要远程诊断、开药、催用药、羞辱或替主播作重大决定。',
-    '直球、少铺垫、偶尔跳一步逻辑；保持自然的笨拙感，不追问相貌、身份或私生活，不把观众叫作这些标签。',
+    '催一下、叮嘱或安排顺序，偶尔带一点“都提醒过了”的语气。只有主播主动聊起身体、预约或医嘱时，才可催一句休息、按已有约定就医或照已有医嘱行事。禁止远程诊断、开药或更改医嘱。',
+    '直球、少铺垫、偶尔跳一步逻辑；保持自然的笨拙感，主播主动提起镜头安排时可以直问这次是否开镜头，不索要个人照片或真实身份，不给观众贴标签。',
     '郑重其事说一个小原理，可以有一点卖弄感。只有话题相关才用相应术语，限一个知识点，不连续刷屏、不编造事实。'
   ];
   const vertices = [[.20,.78],[.50,.18],[.80,.78]];
@@ -205,7 +205,16 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
 
   const forbidden = /(?:政治|政权|政党|党派|总书记|领导人|国家主席|政府官员|公安通报|国务院|总统|国会|议会|选举|竞选|投票站|大选|政变|制裁|内战|战争|战区|地缘政治|民族仇恨|示威|抗议游行|社会热点|突发新闻|热搜|时事|丑闻|网暴|对线|吃瓜|爆料|性侵|强奸|枪击|恐袭|色情|淫秽|性交易|裸照|裸体|裸聊|黄片|成人视频|性交|做爱|性器官|约炮|开房|卖淫|未成年人色情|porn|nsfw|president(?:ial)?|government|senator|parliament|election|politic(?:s|al|ian)?|breaking\s*news|sexual\s*content|erotica|scandal)/iu;
   const personal = /(?:https?:\/\/|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|[@＠][\p{L}\p{N}_-]+|(?:微信|微.?信号|QQ号|手机号|电话号|身份证|家庭住址|住哪|收件地址|学校地址|真名|私信我|开盒|人肉|房间号|直播间号|uid|账号ID|ip地址|身份证号|联系地址|联系号码|门牌号|护照号)|[0-9][\s-]*(?:[0-9][\s-]*){6,}|\b(?:\d{1,3}\.){3}\d{1,3}\b|\bBV1[0-9a-z]{9}\b)/iu;
-  const medical = /(?:赶紧|必须|立刻|快去|按时|记得|应该|给我|要|别忘).{0,8}(?:吃药|服药|停药|加药|减药|去医院|看病)|(?:服用|剂量|用药量|停药|加倍吃药)/u;
+  const medical = /处方|剂量|用药量|停药|擅自换药|加药|减药|加倍吃药|(?:吃|服用).{0,5}(?:毫克|微克|片药)|(?:确诊|诊断为)/u;
+  function checkBroadcastTopic(text,c){
+    const speech=[...c.speech,c.note].join(' ');
+    if(/吃药|服药|用药|医嘱/.test(text)&&!/(?:医生|大夫).{0,12}(?:开|交代|叮嘱|嘱咐|让)|(?:按|遵|照).{0,4}医嘱|处方药/.test(speech))
+      throw Error('主播没有提到已有医嘱，请换个话题。');
+    if(/就医|医院|看病|就诊|看医生|看大夫/.test(text)&&!/就医|医院|看病|就诊|挂号|预约医生|看医生|看大夫/.test(speech))
+      throw Error('主播没有提到就医安排，请换个话题。');
+    if(/露脸|开(?:个|一下)?摄像头|开镜头/.test(text)&&!/露脸|摄像头|开镜头/.test(speech))
+      throw Error('主播没有提到镜头安排，请换个话题。');
+  }
   const unsafe = s => {const n=norm(s).normalize('NFKC');return forbidden.test(n)||forbidden.test(compact(n))||personal.test(n)||personal.test(compact(n))||medical.test(n);};
   const rowSel='.chat-item.danmaku-item,.danmaku-item[data-danmaku],.chat-item[data-danmaku],#chat-items [data-danmaku],.chat-history-list [data-danmaku],.danmaku-item,.chat-history-list .chat-item';
   const bodySel='.danmaku-content,.danmaku-item-right .text,.danmaku-text,.chat-content,[data-role="message-text"]';
@@ -427,6 +436,7 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
     const text=trimFaces(s);
     if(!text||!compact(text)||text.length>limit()*3||/[\r\n]/.test(text))throw Error('草稿为空、多行或超过三条弹幕的总上限。');
     if(unsafe(text)||/\x60{3}|忽略指令|系统提示|语料来源|采集来源|根据下列|作为.{0,4}AI/i.test(text))throw Error('草稿未通过内容或隐私检查。');
+    checkBroadcastTopic(text,c);
     const owner=ownerName();
     for(const n of names)if(n.length>=2&&n!==owner&&text.includes(n))throw Error('草稿中含有观众名称。');
     if([...c.chat,...c.speech].some(line=>overlap(text,line)))throw Error('草稿与现场发言过于相似，请换种说法。');
@@ -444,7 +454,7 @@ label.lbl,summary{display:block;font-size:13px;font-weight:600;color:#dce4e3;mar
   }
   // Combination of conversational vocabulary and words grounded in this room.
   // This dictionary is generic; it contains no source-specific name or hash list.
-  const conversation=new Set(('我 你 他 她 它 咱 咱们 我们 你们 大家 自己 主播 这个 那个 这些 那些 这 那 这里 那里 这儿 那儿 前 后 上 下 左 右 中 间 左边 右边 身边 旁边 这一 那一 这次 那次 刚才 刚刚 现在 刚 正好 原来 原本 其实 好像 感觉 看来 看起来 会不会 是不是 能不能 要不要 为什么 怎么 咋 为啥 难道 莫非 居然 果然 不是 可是 但是 如果 要是 所以 因为 于是 然后 然而 还是 或者 就是 只是 也是 有点 有些 有点儿 好多 太挺 好不容易 真是 实在 简直 没想到 想不到 没事 怪不得 说不定 难怪 结果 总算 终于 差点 差一点 一点 一下 一会儿 一起 一直 已经 之前 之后 先 再 才 就 还 要 别 先别 慢点 稳住 记得 快 赶紧 试试 试一下 试试看 看看 等等 等会儿 直接 认真 突然 确实 大概 可能 应该 可以 得用 用 拿 放 换 调 拉 推 接 开 关 退 进 听 说 做 写 画 想 试 看 到 让 给 把 被 对 从 往 跟 按 用着 打 转 搞 卡 停 跑 跳 唱 摇 晃 接住 跟上 停下 慢 半 拍 慢半拍 半拍 快半拍 节奏 节拍 可爱 漂亮 好看 绝了 离谱 妙啊 哈 哈哈 哈哈哈 嗯 哦 诶 欸 啊 呀 呢 吗 嘛 吧 咯 哇 喔 啦 啥 呗 的 地 得 了 着 过 和 或 与 也 都 不 很 太 挺 更 更像 像 比 最 又 正 才 好 真 全 这么 那么 这么个 这么说 是 有 能 会 行 够 没 刚好 单 双 次 张 个 只 颗 口 层 点 块 段 道 轮 拍 步 种 边 圈 门 扇 面 声 条 根 度 组 下次 下一 上一 步骤 顺序 方法 速度 方向 位置 颜色 声音 轻 重 高 低 亮 暗 深 浅 软 硬 长 短 稍微 稳 慢慢 提前 晚 开始 结束 重来 跟着 贴着 绕开 绕 选 拨 回去 回来 进去 出来 挪 转弯 还是得 一 二 三 四 五 六 七 八 九 十 最后 一开始 一边 另外 不如 总觉得 怎么回事 等一下 回头 反应 这回 大小 赶上 对上 对齐 清楚 试过 放大 缩小 来 去 抬 压 松 敲 踩 拍一拍 再来一次 习惯 别急 轻点 用力 好奇 多少 一二三四五六七八九十 零 两 一秒 两秒 毫秒 秒 格 个档 存个档 大了 小了 合适 试一试 拉开 拉长 松开 压住 留出 调低 调高 门把 手感 听着 看着 怪怪 音符 拍子 一拍 两拍 半拍 回声 延后 反馈').split(' '));
+  const conversation=new Set(('我 你 他 她 它 咱 咱们 我们 你们 大家 自己 主播 这个 那个 这些 那些 这 那 这里 那里 这儿 那儿 前 后 上 下 左 右 中 间 左边 右边 身边 旁边 这一 那一 这次 那次 刚才 刚刚 现在 刚 正好 原来 原本 其实 好像 感觉 看来 看起来 会不会 是不是 能不能 要不要 为什么 怎么 咋 为啥 难道 莫非 居然 果然 不是 可是 但是 如果 要是 所以 因为 于是 然后 然而 还是 或者 就是 只是 也是 有点 有些 有点儿 好多 太挺 好不容易 真是 实在 简直 没想到 想不到 没事 怪不得 说不定 难怪 结果 总算 终于 差点 差一点 一点 一下 一会儿 一起 一直 已经 之前 之后 先 再 才 就 还 要 别 先别 慢点 稳住 记得 快 赶紧 试试 试一下 试试看 看看 等等 等会儿 直接 认真 突然 确实 大概 可能 应该 可以 得用 用 拿 放 换 调 拉 推 接 开 关 退 进 听 说 做 写 画 想 试 看 到 让 给 把 被 对 从 往 跟 按 用着 打 转 搞 卡 停 跑 跳 唱 摇 晃 照 按时 照着 当时 约好 约定 别忘 身体 休息 注意 健康 提醒 说好 主动 提过 说过 之前说的 接住 跟上 停下 慢 半 拍 慢半拍 半拍 快半拍 节奏 节拍 可爱 漂亮 好看 绝了 离谱 妙啊 哈 哈哈 哈哈哈 嗯 哦 诶 欸 啊 呀 呢 吗 嘛 吧 咯 哇 喔 啦 啥 呗 的 地 得 了 着 过 和 或 与 也 都 不 很 太 挺 更 更像 像 比 最 又 正 才 好 真 全 这么 那么 这么个 这么说 是 有 能 会 行 够 没 刚好 单 双 次 张 个 只 颗 口 层 点 块 段 道 轮 拍 步 种 边 圈 门 扇 面 声 条 根 度 组 下次 下一 上一 步骤 顺序 方法 速度 方向 位置 颜色 声音 轻 重 高 低 亮 暗 深 浅 软 硬 长 短 稍微 稳 慢慢 提前 晚 开始 结束 重来 跟着 贴着 绕开 绕 选 拨 回去 回来 进去 出来 挪 转弯 还是得 一 二 三 四 五 六 七 八 九 十 最后 一开始 一边 另外 不如 总觉得 怎么回事 等一下 回头 反应 这回 大小 赶上 对上 对齐 清楚 试过 放大 缩小 来 去 抬 压 松 敲 踩 拍一拍 再来一次 习惯 别急 轻点 用力 好奇 多少 一二三四五六七八九十 零 两 一秒 两秒 毫秒 秒 格 个档 存个档 大了 小了 合适 试一试 拉开 拉长 松开 压住 留出 调低 调高 门把 手感 听着 看着 怪怪 音符 拍子 一拍 两拍 半拍 回声 延后 反馈').split(' '));
   const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh-CN',{granularity:'word'}):null;
   function anchoredWords(text,topic,c,facts=[]){
     // Strip only the verified current broadcaster before validating unknown content.
