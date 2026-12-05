@@ -54,7 +54,7 @@
 1. 选「自动连续发送」，在「发言间隔」选「自定秒数」或「最快 · 生成即发」。**默认 10 秒**，自定值可以填任意正整数。第一条选好就发。之后从本房上一次发送计时，话题分析、生成和选稿都算进间隔。例如设 10 秒，这一轮生成花 7 秒，只需再等约 3 秒；生成超过 10 秒就直接发。选最快时拿到合格草稿就提交。完整面板和小窗都能改，在多个直播间同步生效。
 2. 在想参与的每个房间各点一次「开始本房自动」。之后可以收起面板。下一轮有本房的新弹幕、字幕、转写或手动补充时，插件就会重新生成并发送。安静的房间会显示「等待新的可用话题」。
 3. 例如 A 房在唱歌、B 房在玩游戏。调一次摇杆，两边的口吻都会变。歌词和游戏对白各自留在对应房间，草稿、回执和手动补充也分别显示。
-4. 只停一间，点「停止本房自动」。要全部停，任选一间切回「手动发送」。同一房间重复打开只允许一个自动任务。关闭标签、刷新或切换房间后，需要重新启动该房间。浏览器休眠期间，后台标签可能延后运行。
+4. 只停一间，再点原位置的「停止本房自动」。要全部停，任选一间切回「手动发送」。同一房间重复打开只允许一个自动任务。关闭标签、刷新或切换房间后，需要重新启动该房间。浏览器休眠期间，后台标签可能延后运行。
 
 每轮先从本房近期字幕、转写、弹幕和手动补充中归纳现在正在聊的话题，再围绕这个话题创作六条候选。插件会检查一条弹幕单独飘过时能否看懂、指代和量词有没有着落、动作和上下半句能否连起来，再挑口吻合适的一条。一个候选没通过插件检查，会接着检查同批其他候选；每轮只提交一个选中的结果。模型只返回一条时按实际返回处理。多个话题混在一起时优先考虑当前讨论，只有问好或笑声时按互动本身写。同批都不合适时再试一批，最多十二条。两批都没选出合适内容时跳过本轮，自动模式继续等待新话题。现实隐私、政治、社会热点、争议事件和色情仍在出站检查范围内。
 
@@ -64,7 +64,11 @@
 
 ## 口吻、小窗与最小化
 
-底部操作栏在滚动草稿、倒计时或显示分段回执时保持原位。右上是「停止本房自动」，右下是「停止连发」，空闲时显示为灰色。草稿框默认高度为旧版的两倍，仍可拖右下角调整。
+在 1920 × 1001 的网页视口里，默认大窗口约宽 400、高 811 像素，贴着右侧聊天区，右侧留 16 像素。蜜瓜图标在窗口下方，相隔 8 像素。较小的屏幕会自动限制面板尺寸。已有手动布局的用户可以点「恢复初始值」切换到这个位置。
+
+点击「发言风格」或「当前话题」标题可以分别折叠和展开。大窗口默认全部展开，小窗默认全部折叠；两种窗口各自记住选择，并在其他直播间同步。折叠时仍按已有口吻和本房话题生成。恢复初始值时会一并还原折叠状态。
+
+底部操作栏在滚动草稿、倒计时或显示分段回执时保持原位。第一排的「开始本房自动」和「停止本房自动」是同一个按钮。生成、倒计时或等待发送时都能点它停止。第二排右侧的「停止连发」只取消本组后续分段。已经提交的一条仍会显示平台回执。草稿框默认高度为旧版的两倍，仍可拖右下角调整。
 
 | 控件 | 操作 |
 | --- | --- |
@@ -72,10 +76,11 @@
 | 嘉豪科普 | 房间在聊能解释的机制或做法时，围绕一个现象展开，可以补一层原因、条件或例子。按本房字数上限规划长度，整段放得下就发一条，超长最多分三条。只在打招呼或闲聊时仍可以简短发言 |
 | 糖＋嘉豪 | 两者各占至少 20%，现场在聊价格、资源或排场时，可以生成一本正经显摆的口吻。根据每句话的态度选叼花「[花]」或「[捂脸]」，加上超长就省略 |
 | 当前话题 | 可以留空。缺字幕时可填现在大家在聊什么，只在本房使用。点「听取主播声音」会截取播放器约 8 秒并交给所选服务商转写 |
-| 小窗 | 点面板右上角「小窗」。浏览器支持时打开独立的画中画控制窗，否则在直播页面内缩成紧凑面板。可以看草稿和回执，也可以开始或停止本房自动。点「还原」回到完整面板 |
+| 小窗 | 点面板右上角「小窗」。默认外框约 302 × 412 像素。独立小窗申请 300 × 377 像素内容区，外框尺寸取决于浏览器标题栏。浏览器支持时打开独立的画中画控制窗，否则在直播页面内缩成紧凑面板。可以看草稿和回执，也可以开始或停止本房自动。点「还原」回到完整面板 |
 | 最小化 | 点「最小化」收起面板，自动任务继续。点 🍈 再次展开 |
 | 移动 | 按住 🍈 或页内窗口的标题栏，图标和窗口会一起移动。最小化后拖动 🍈，重新展开时窗口会贴在它旁边。聚焦图标或标题栏后，也可以用方向键移动 |
 | 缩放与复位 | 拖面板的边或角调整大小，主面板和页内小窗分别记住尺寸。双击标题栏可让图标和当前面板一起回到默认布局。独立画中画窗口使用系统标题栏和边框移动、缩放 |
+| 恢复初始值 | 点操作栏最右下的「恢复初始值」，窗口和 🍈 会回到页面右下角，当前话题框和弹幕草稿框恢复默认尺寸。在小窗里点会回到完整面板。其他已打开的直播间同步复位，草稿、接口、皮肤和语录抽取记录都会保留 |
 
 ## 久远澪主题和图标
 
@@ -83,13 +88,13 @@
 
 | 新主题 | 原图 | 原有主题 | 原图 |
 | --- | --- | --- | --- |
-| 樱邮手札 · 樱粉 | [PNG](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-sakura.png) | 钴蓝雨台 | [WebP](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-rain.webp) |
-| 冰蓝水族馆 · 冰青 | [PNG](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-glacier.png) | 琥珀唱片 | [WebP](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-amber.webp) |
-| 青柠温室 · 黄绿 | [PNG](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-citron.png) | 紫晶终端 | [WebP](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-orchid.webp) |
-| 月白观星台 · 银白 | [PNG](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-lunar.png) | 青瓷涟漪 | [WebP](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-lagoon.webp) |
-| 赭橙放映室 · 赤陶 | [PNG](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-cine.png) | 绯灯夜行 | [WebP](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-vermillion.webp) |
+| 樱邮手札 · 樱粉 | [PNG](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-sakura.png?v=2.6.1) | 钴蓝雨台 | [WebP](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-rain.webp?v=2.6.1) |
+| 冰蓝水族馆 · 冰青 | [PNG](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-glacier.png?v=2.6.1) | 琥珀唱片 | [WebP](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-amber.webp?v=2.6.1) |
+| 青柠温室 · 黄绿 | [PNG](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-citron.png?v=2.6.1) | 紫晶终端 | [WebP](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-orchid.webp?v=2.6.1) |
+| 月白观星台 · 银白 | [PNG](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-lunar.png?v=2.6.1) | 青瓷涟漪 | [WebP](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-lagoon.webp?v=2.6.1) |
+| 赭橙放映室 · 赤陶 | [PNG](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-cine.png?v=2.6.1) | 绯灯夜行 | [WebP](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-vermillion.webp?v=2.6.1) |
 
-在皮肤选择下勾选 **自动下载原图**，当前显示的插画会立即下载，以后第一次展示其他皮肤时也会下载。此开关初始关闭，同一浏览器配置文件中的直播间共用开关和成功下载记录。手动删除文件后，点「保存当前原图」可再次下载。浏览器若要求确认下载权限，允许后重试；也可点「打开原图」另存。新五套提供 1536 × 1024 的生成原图 PNG，旧五套提供原版皮肤现存的 1080 × 720 WebP。平时换肤只用脚本自带的预览图。
+在皮肤选择下勾选 **自动下载原图**，当前显示的插画会立即下载，以后第一次展示其他皮肤时也会下载。此开关初始关闭，同一浏览器配置文件中的直播间共用开关和成功下载记录。手动删除文件后，点「保存当前原图」可再次下载。浏览器若要求确认下载权限，允许后重试；也可点「打开原图」另存。十套插画都已把原先的一束红色挑染调回邻近的发色。新五套原图为 1536 × 1024 的 PNG，旧五套为 1080 × 720 的 WebP。开启自动下载后，首次展示对应皮肤时会下载校正后的版本。平时换肤只用脚本自带的预览图。
 
 软件代码采用 MIT 许可。油猴列表、面板和小窗的蜜瓜图标取自 Google Noto Emoji 的手机版 🍈，随脚本提供 Apache 2.0 许可文本。[蜜瓜图标原件](https://github.com/googlefonts/noto-emoji/blob/v2.047/png/128/emoji_u1f348.png)
 
