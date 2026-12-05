@@ -94,7 +94,9 @@
 | 月白观星台 · 银白 | [PNG](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-lunar.png?v=2.6.1) | 青瓷涟漪 | [WebP](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-lagoon.webp?v=2.6.1) |
 | 赭橙放映室 · 赤陶 | [PNG](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-cine.png?v=2.6.1) | 绯灯夜行 | [WebP](https://raw.githubusercontent.com/debug725/shentong-wheel-live/main/mio-vermillion.webp?v=2.6.1) |
 
-在皮肤选择下勾选 **自动下载原图**，当前显示的插画会立即下载，以后第一次展示其他皮肤时也会下载。此开关初始关闭，同一浏览器配置文件中的直播间共用开关和成功下载记录。手动删除文件后，点「保存当前原图」可再次下载。浏览器若要求确认下载权限，允许后重试；也可点「打开原图」另存。十套插画都已把原先的一束红色挑染调回邻近的发色。新五套原图为 1536 × 1024 的 PNG，旧五套为 1080 × 720 的 WebP。开启自动下载后，首次展示对应皮肤时会下载校正后的版本。平时换肤只用脚本自带的预览图。
+点击皮肤选择下的 **保存当前原图**，即可下载当前展示的那张插画。换肤、展开窗口和打开其他直播间都使用脚本内置预览，不会下载原图。以前勾选过自动下载也一样。下载权限受限时，可点「打开原图」在浏览器里另存；想重新保存时可以再点一次。
+
+十套插画都已把原先的一束红色挑染调回邻近的发色。新五套原图为 1536 × 1024 的 PNG，旧五套为 1080 × 720 的 WebP。
 
 软件代码采用 MIT 许可。油猴列表、面板和小窗的蜜瓜图标取自 Google Noto Emoji 的手机版 🍈，随脚本提供 Apache 2.0 许可文本。[蜜瓜图标原件](https://github.com/googlefonts/noto-emoji/blob/v2.047/png/128/emoji_u1f348.png)
 
