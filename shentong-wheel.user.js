@@ -1,7 +1,8 @@
 // ==UserScript==
 // @name         神童独轮车
 // @namespace    urn:shentong-wheel:live
-// @version      2.6.5
+// @version      2.6.7
+// reviewed-quotes 2.6.7 d452ec28bdb9129008542a6716b0b2873d1b233f1ae4f6e4b2e480ae744a6685
 // @updateURL    https://update.greasyfork.org/scripts/609048/%E7%A5%9E%E7%AB%A5%E7%8B%AC%E8%BD%AE%E8%BD%A6.meta.js
 // @downloadURL  https://update.greasyfork.org/scripts/609048/%E7%A5%9E%E7%AB%A5%E7%8B%AC%E8%BD%AE%E8%BD%A6.user.js
 // @icon         data:image/png;base64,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
@@ -141,13 +142,13 @@ label.lbl,summary{display:block;font-size:13px;font-weight:620;color:var(--ink);
 :host([data-quotes]) :is(#mixHeader,#pad,.topicCap,#topic,#contextTools,#lookupState,#providerSettings){display:none!important}
 :host([data-quotes]) #draft{cursor:text}
 </style>
-<div id="windowFrame"><div id="frameArt" aria-hidden="true"><canvas id="skinArt" width="1080" height="720"></canvas></div><section hidden aria-label="神童独轮车"><header id="moveWindow" title="拖动标题栏移动窗口"><h2><img class="melonIcon" alt="">神童独轮车 <a id="installedVersion" href="https://greasyfork.org/zh-CN/scripts/609048-%E7%A5%9E%E7%AB%A5%E7%8B%AC%E8%BD%AE%E8%BD%A6" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="当前版本，点击查看更新">v2.6.5</a></h2>
+<div id="windowFrame"><div id="frameArt" aria-hidden="true"><canvas id="skinArt" width="1080" height="720"></canvas></div><section hidden aria-label="神童独轮车"><header id="moveWindow" title="拖动标题栏移动窗口"><h2><img class="melonIcon" alt="">神童独轮车 <a id="installedVersion" href="https://greasyfork.org/zh-CN/scripts/609048-%E7%A5%9E%E7%AB%A5%E7%8B%AC%E8%BD%AE%E8%BD%A6" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="当前版本，点击查看更新">v2.6.7</a></h2>
 <nav aria-label="插件操作">
 <a id="updateScript" href="https://update.greasyfork.org/scripts/609048/%E7%A5%9E%E7%AB%A5%E7%8B%AC%E8%BD%AE%E8%BD%A6.user.js" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="一键更新，打开油猴更新确认页" aria-label="一键更新"><span class="updatePrefix">一键</span>更新</a>
 <button type="button" id="initLayout" title="恢复窗口、蜜瓜图标和文本框的默认布局">初始化</button><button id="mini" title="切换小窗模式">小窗</button><button id="close" title="收起到蜜瓜图标">最小化</button></nav></header>
 <div id="panelBody"><div id="skinBand"><div class="skinCaption"><small>久远澪主题</small><strong id="skinName"></strong><label class="skinChoice"><span id="skinModeLabel"></span><select id="skin" aria-label="选择久远澪皮肤"><option value="random">每次打开随机</option></select></label></div><div class="skinDownloads"><button id="saveSkin" class="linkbtn" type="button">保存当前原图</button><a id="openSkin" hidden rel="noopener noreferrer" referrerpolicy="no-referrer" target="_blank">打开原图</a></div><span id="skinDownloadState" role="status"></span></div><main>
 <div class="sourceRow"><span id="sourceLabel">模式选择</span><div id="contentMode" class="modeSwitch" role="group" aria-labelledby="sourceLabel"><button type="button" data-mode="ai" aria-pressed="true">AI 生成</button><button type="button" data-mode="quotes" aria-pressed="false" title="无需 AI 或密钥">随机语录</button></div></div>
-<div id="quoteHelp" class="minor" hidden></div>
+<div id="quoteSettings" hidden><div id="quoteHelp" class="minor" aria-live="polite"></div></div>
 <div class="cap" id="mixHeader"><button type="button" class="foldTitle" id="mixFold" aria-expanded="true" aria-controls="pad">发言风格</button><button class="linkbtn" id="reset">回到均分</button></div>
 <div id="pad" role="group" aria-label="三属性混合摇杆"><canvas aria-hidden="true"></canvas>
 <button class="axis" data-i="0" aria-describedby="tip">控制欲<small>33.3%</small></button><button class="axis" data-i="1" aria-describedby="tip">糖<small>33.3%</small></button><button class="axis" data-i="2" aria-describedby="tip">嘉豪<small>33.3%</small></button>
@@ -1268,88 +1269,622 @@ label.lbl,summary{display:block;font-size:13px;font-weight:620;color:var(--ink);
   }
 
 
-  const quoteBook=new Map([
+  let quoteBook=new Map([
+    ["10点多么？如果我这会儿还在被窝的话，我赶到学校第一节课都上完", "[捂脸]"],
+    ["10转家长在此", "[dog]"],
+    ["120抽保底我能抽到120", "[dog]"],
     ["24h内我要见到这期视频", "[dog]"],
+    ["25%都不赌吗？", "[dog]"],
+    ["3人一张床发生什么事 可不敢想", "[dog]"],
+    ["A现在还能有新手吗？", "[捂脸]"],
+    ["blender还要充钱吗", "[dog]"],
+    ["b站推流现在开始给我疯狂推虚拟主播", "[dog]"],
+    ["FPS就注定看不了什么弹幕", "[捂脸]"],
+    ["oi，靓妹，这附近有没有人欺负你啊", "[dog]"],
+    ["一半是表情包呗", "[dog]"],
+    ["一周除了B站和谷歌以外，没打开过别的软件", "[捂脸]"],
     ["一呼吸都想刷礼物是什么鬼啊", "[dog]"],
+    ["一天两节课，有感觉吗？", "[捂脸]"],
+    ["一定不是因为没模型吧", "[dog]"],
+    ["一年没听了，再回去听，真的太离谱了", "[捂脸]"],
+    ["一时不知道该羡慕谁", "[dog]"],
+    ["一眼万年了", "[dog]"],
+    ["一辈子不要说一辈子", "[dog]"],
+    ["万一就出了呢", "[dog]"],
+    ["万代，太可恶了，魔法棒居然变不了身", "[dog]"],
     ["万赞由我达成", "[dog]"],
+    ["上一个这么做的，已经快10万粉了", "[dog]"],
+    ["上个月我一个人收了全班好几副牌", "[dog]"],
+    ["上班吗？应该先有班吧", "[dog]"],
+    ["上面也有不恐怖的，但是不方便播是肯定的", "[dog]"],
+    ["不会拿烟头来烫我吧？", "[捂脸]"],
+    ["不卡呀，我看你就单纯是想逃避", "[dog]"],
+    ["不可怕的，我特地选了BGM欢快一点的", "[捂脸]"],
+    ["不对，我才想起来我今天过生日诶🤔", "[dog]"],
+    ["不想丢命就梭哈", "[dog]"],
+    ["不想圆润的滚出去", "[dog]"],
+    ["不愧是我们大学生，起的就是早啊", "[dog]"],
+    ["不敢笑，小时候被我的世界里面的矿洞怪吓哭过", "[捂脸]"],
+    ["不敢说不敢说，待会被阿姨给封了", "[dog]"],
     ["不是，为什么你们能从这聊到那啊", "[捂脸]"],
+    ["不是，为什么我的网页发不出来啊？（恼）", "[dog]"],
+    ["不是，我什么也没说吧，你怎么知道的？", "[捂脸]"],
     ["不是，直播间怎么全是缩写啊？", "[捂脸]"],
+    ["不是，真能出那么多棉花糖吗？", "[捂脸]"],
+    ["不是，说实话，我连这个东西到底是什么都不知道啊", "[捂脸]"],
+    ["不枉我的早餐钱", "[dog]"],
+    ["不玩的话你这辈子都玩不了恐怖游戏的", "[捂脸]"],
+    ["不用感谢我的大恩大德", "[dog]"],
     ["不知道，可能我这是捡来的", "[捂脸]"],
     ["不管玩什么游戏，只要涉及抽奖，永远都要保底的人在此", "[dog]"],
+    ["不要先帝创业，未半而中道崩主", "[dog]"],
+    ["不要吃我啊喵", "[dog]"],
+    ["不要因为沉没成本，继续抽啊", "[dog]"],
+    ["不要害怕，顶美就是顶美", "[dog]"],
+    ["不要把新v整没了", "[dog]"],
+    ["不要拿实验室现场制成的就行", "[捂脸]"],
+    ["不要拿烟头烫我屁股", "[dog]"],
+    ["不要解剖我", "[dog]"],
+    ["不贪怎么行", "[dog]"],
+    ["不贴贴的原因是没人贴了说是", "[dog]"],
+    ["两个月没学化学了，快全忘了", "[dog]"],
+    ["中国式家长非常有节目效果", "[dog]"],
+    ["串子好可怕，还好我从来不串", "[dog]"],
+    ["为什么不叫北极飞", "[dog]"],
+    ["为什么不给我们听咳嗽啊😭", "[dog]"],
+    ["为什么仰望星空派这么火啊", "[捂脸]"],
+    ["为什么厕所门是屏蔽词啊😭😭😭", "[dog]"],
+    ["为什么学习好会被老师害怕啊", "[捂脸]"],
+    ["为什么平均1分钟刷新一个我看不懂的东西啊", "[捂脸]"],
+    ["为什么我会有一种想蹦到你家帮你做饭的冲动？", "[捂脸]"],
     ["为什么我在你的狗头里面看出了别的意思？", "[dog]"],
+    ["为什么我的化学老师都长的想辛基德", "[捂脸]"],
+    ["为什么挂什么科都要我来啊？", "[dog]"],
+    ["主要是他们平常不会被吓到，所以我就觉得非常无聊，我就想去看那些主播被吓到的", "[捂脸]"],
+    ["主要是兴趣爱好，碰瓷不了Pro", "[捂脸]"],
+    ["之前15rmb在食阁买了瓶超大甘蔗汁，喝完一整天吃不下饭", "[捂脸]"],
+    ["之前买制冷机花了一万多，改水冷没改好，所以……只值6000了", "[dog]"],
+    ["之前学校十几号人读不过我", "[dog]"],
+    ["之前将近十个人聚在一起看轻百，当时我们几个人笑了一整天", "[捂脸]"],
+    ["也是别人白月光了", "[dog]"],
+    ["事后我还要破费请他吃糖呢", "[dog]"],
+    ["互相重力不是好事吗（", "[dog]"],
+    ["交给我吧，美国人作息在此", "[dog]"],
+    ["人人都是曹贼", "[dog]"],
+    ["什么事情我楼上的都会做的", "[dog]"],
+    ["什么叫联机黄金矿工？", "[dog]"],
+    ["什么忍者，什么雨伞，什么，听不懂，听不懂", "[dog]"],
+    ["什么时候玩恐怖游戏🥰🥰🥰", "[dog]"],
+    ["今天为数不多的庆祝的，就是喝了瓶冰红茶", "[捂脸]"],
+    ["今天也是圈到米了呢", "[dog]"],
+    ["今天要开始大展神威", "[dog]"],
+    ["今晚还得熬夜赶制一下怎么跟小动物正确相处", "[捂脸]"],
+    ["他现在都不敢朝你哈气了", "[捂脸]"],
+    ["以后做大做强早就把我们丢到路边去了", "[dog]"],
     ["以后看一场直播要刷掉两顿饭", "[dog]"],
+    ["但是五子棋我很有信心", "[dog]"],
+    ["但是这不是主要原因啊，古人养猫首要目标是捕鼠护粮护书，暖脚只是附加功能而已", "[捂脸]"],
+    ["低于3000字不合格", "[dog]"],
+    ["体重160公斤身高100厘米对吗", "[dog]"],
+    ["作为p3p和p4g和p5r全通关之人", "[dog]"],
+    ["作为惩罚今天不给你刷礼物了", "[dog]"],
+    ["你B的大手永远等着你", "[dog]"],
+    ["你一说我才想起来，我已经一周没钻过被窝了", "[捂脸]"],
+    ["你不要逼我通宵等你直播啊", "[捂脸]"],
+    ["你不贴我们看什么", "[dog]"],
     ["你们不会没研究过吧？", "[dog]"],
-    ["你们问的问题明显更刁难啊", "[dog]"],
+    ["你们不是在质疑我，为什么说话这么有理有据嘛？", "[dog]"],
+    ["你们怎么能那么早起来的？", "[dog]"],
+    ["你们每次说变态好像说的都是我", "[dog]"],
+    ["你们问的问题明显更刁难啊😭", "[dog]"],
     ["你再这样，我要开始胡编乱造", "[dog]"],
+    ["你别逼我自学编程做一个没有恐怖tag的恐怖游戏", "[dog]"],
+    ["你只要开播恐怖游戏，我保你2天千粉", "[dog]"],
+    ["你怎么不好奇我为什么没被饿死呢？", "[dog]"],
+    ["你怎么知道我会做雪顶特调哈密瓜苏打水", "[dog]"],
+    ["你怎么知道我玩的任何抽奖都要抽到保底的", "[dog]"],
     ["你想知道到底是什么的话我可以给你去查文献", "[dog]"],
     ["你把我课本还有笔记本给我，我能现在给你上生物课", "[dog]"],
+    ["你来和水友玩游戏，我们有的是办法", "[dog]"],
+    ["你现在就闭眼敲吧，敲到99都不会坏", "[捂脸]"],
+    ["你现在还有什么退路吗", "[dog]"],
+    ["你用这把树直接给巨龙囊死得了", "[捂脸]"],
+    ["你的财富还有不买的理由吗？", "[捂脸]"],
+    ["你真的好善良，我哭", "[dog]"],
     ["你等着我，我要长篇大论了", "[捂脸]"],
+    ["你给我30块钱我买来试试", "[dog]"],
+    ["你要老师的教资证发光吗？", "[dog]"],
+    ["你说了跟没说一样", "[捂脸]"],
+    ["你说你手搓个光学CT我还信，医用CT就算了吧", "[dog]"],
+    ["你说的对，我要去背书了", "[捂脸]"],
+    ["你还真别质疑我，这个我真会", "[dog]"],
+    ["你这个状态还不如不直播呢", "[捂脸]"],
+    ["你这孩子怎么不上进呢", "[dog]"],
+    ["依旧五星好市民", "[dog]"],
+    ["充一年的会员，结果一看是大会员", "[dog]"],
+    ["先让舰长冲锋向前", "[dog]"],
+    ["关键是有一天我真的不推的话，你们就要思考一下屏幕后的到底是不是我了", "[dog]"],
     ["养宠物的安全知识，预订个2000字吧", "[dog]"],
+    ["再吃辣的我直接飞辽宁把路边的辣味摊贩全部吃倒闭", "[dog]"],
+    ["再听下去我要红温了", "[捂脸]"],
+    ["再说下去就不礼貌了", "[dog]"],
     ["准确来说，肯定的", "[dog]"],
+    ["几期女仆咖啡厅的探店视频不管是哪个博主发的，都能看的我尬的抠脚", "[捂脸]"],
+    ["分点欧气好吗", "[dog]"],
+    ["切片man全都退下吧", "[dog]"],
+    ["切片man呢！！！", "[dog]"],
+    ["别看我这样，我肯定比你年轻", "[dog]"],
+    ["到时候vrc里开粉丝纪念会我可以跳街舞给你们看", "[dog]"],
+    ["前辈们已经证明了，只要藏的好可以当大明星", "[dog]"],
+    ["化学老师攻略失败", "[dog]"],
+    ["单一变量不足以构成有效信息", "[dog]"],
     ["卡的我已经不知天地为何物", "[捂脸]"],
+    ["原來不是第二次攻略嗎", "[dog]"],
+    ["原教旨不一定特别受欢迎也不一定赚钱，但是走得远", "[dog]"],
+    ["原来是0吗？我还以为是一呢。", "[dog]"],
+    ["原来是绿色的本子啊 我还以为是绿色的本子呢", "[dog]"],
+    ["反正你钱多掉一条命也无所谓", "[dog]"],
+    ["反正第二天有早八我是不会睡的了", "[捂脸]"],
+    ["只是一串普通数字啊，千万不要去搜", "[dog]"],
     ["只能含泪点赞了", "[捂脸]"],
+    ["只要可爱，男女没本质区别", "[dog]"],
     ["只要是二次元，什么都会有人玩的", "[dog]"],
+    ["叫破喉咙也不会有人来救你的", "[捂脸]"],
+    ["可以去看看同行，看看同行就知道怎么样了", "[dog]"],
     ["可以啊，为什么上厕所还要申请啊？", "[dog]"],
+    ["可以对我们搞不清距离感吗", "[dog]"],
+    ["可以的话，我可以熬夜给你写封信", "[dog]"],
+    ["可喜可乐，可喜可乐", "[dog]"],
+    ["可是它真的很吓人啊😭都能吓到阅恐无数的我了", "[dog]"],
+    ["叶绿体也是一种生物被吃掉了，然后变成了叶绿体", "[捂脸]"],
+    ["吃好不代表吃你想吃的", "[捂脸]"],
+    ["吃过狗粮吗？", "[dog]"],
+    ["同主族同电荷，离子行为如孪生。", "[dog]"],
+    ["同担的厨力我很害怕", "[dog]"],
+    ["后天早八再爬不起来就要回国了", "[捂脸]"],
+    ["后面的海豹怎么有翅膀？", "[dog]"],
+    ["吓哭了，最可爱了😋", "[dog]"],
+    ["君的日语本当上手", "[dog]"],
+    ["听的我上班都有劲了", "[dog]"],
+    ["呆呆的，萌萌的，软软的，糯糯的", "[dog]"],
+    ["哇，一个城堡相当于一个提督了", "[dog]"],
     ["哇哇哇，你这个想法有点危险啊", "[dog]"],
+    ["哇哇哇，如此高的荣耀等级，在业内想必负有盛名吧", "[dog]"],
+    ["哇，居然还有超经典私生子环节", "[dog]"],
+    ["哇，工牌诶，有周边吗", "[dog]"],
     ["哇，我唱的歌那叫一个撕心裂肺啊", "[捂脸]"],
-    ["哇，这直播间给我一种百家争鸣的感觉", "[dog]"],
+    ["哇我有种无力感，你们知道吗？", "[dog]"],
+    ["哇，还有偷伞之人", "[dog]"],
+    ["哇，这直播间给我一种百家争鸣的感觉🤔", "[dog]"],
     ["哎呀，我这句话太浪漫了", "[dog]"],
+    ["哎呀，那是不是该播恐怖游戏补偿一下我们？", "[dog]"],
+    ["哦，合着还是地下恋情", "[dog]"],
+    ["哦对了，适当的恐怖游戏也是减压药哦", "[dog]"],
+    ["啥叫脑控啊🤔", "[dog]"],
+    ["啥时候玩宝冠军啊？我可以当世外高人😋😋😋", "[dog]"],
+    ["嘴臭，而且唱歌跑调的男大不行吗？", "[捂脸]"],
+    ["嘻嘻，不嘻嘻", "[dog]"],
     ["因为可爱的人被吓到会更可爱的", "[dog]"],
+    ["因为如果不甜的话，你会被苦死", "[dog]"],
     ["因为我的注意力时时刻刻都在直播间上", "[dog]"],
-    ["坏了，我感觉我又孤陋寡闻了", "[捂脸]"],
+    ["因为样本量非常大，所以有少数欺骗状况，不足以构成影响", "[捂脸]"],
+    ["因为锗晶体管不耐高的原因，在历史上曾经导致过一场非常好玩的汽车收音机失效事件", "[dog]"],
+    ["国内应该没什么人在这个阴间时间点看直播吧", "[捂脸]"],
+    ["坏了，两极扛把子", "[dog]"],
+    ["坏了，我感觉我又孤陋寡闻了😭", "[捂脸]"],
+    ["坏了，我生物忘完了", "[捂脸]"],
+    ["坏了，这个字体让我想到我网课时期了", "[捂脸]"],
     ["声带驱动真能卸载，说不了话了，等我恢复一下", "[捂脸]"],
+    ["大佬喝茶，大佬喝茶", "[dog]"],
+    ["大佬这是入脑了", "[dog]"],
+    ["大猫咪给你取暖吗？", "[dog]"],
+    ["失败的成功之母", "[dog]"],
+    ["奇耻大辱，记本子上", "[dog]"],
+    ["奶油味的汽水不亚于在食道建起一个滑滑梯然后倒很油的熔浆", "[捂脸]"],
+    ["好了，即便是我我也希望你不要再熬了", "[捂脸]"],
+    ["好像个糯米团子😍", "[dog]"],
+    ["好吧，我还不能睡觉，我还要复习", "[捂脸]"],
+    ["好多串子啊，吓哭了", "[dog]"],
+    ["好多虚拟主播打喷嚏都特意不关麦吧", "[dog]"],
     ["好姑娘，你莫诓我", "[dog]"],
+    ["好经典的剧情啊，写进过作文里面过吗？", "[dog]"],
+    ["如果今天输了的话就是完美戒赌宣传片了", "[dog]"],
+    ["如果你真忘关了我是一晚上不会出这个直播间的", "[dog]"],
+    ["姐姐，你猜猜人体中最珍贵的养分，是什么？", "[dog]"],
+    ["姐姐，锂电池的锂是什么元素来着？", "[dog]"],
+    ["孩子们，开播前5分钟睡着了", "[捂脸]"],
+    ["孩子们，我还有10分钟生日", "[捂脸]"],
     ["完了，我发的弹幕又被吞了", "[捂脸]"],
-    ["就是考虑怎么让这玩意转起来", "[dog]"],
+    ["实则是饲养背后隐藏能源", "[dog]"],
+    ["实话实说，玩的有点小菜", "[dog]"],
+    ["家里发赈灾粮了", "[捂脸]"],
+    ["对了，说到实验，我桌面上已经有两台能制取液氮的低温恒温器了", "[dog]"],
+    ["对呀，所以为了补偿我你玩会恐怖游戏吧", "[dog]"],
+    ["对的对的，去学校先睡两节课，再把早饭吃了", "[dog]"],
+    ["对跳杀完全脱敏之人在此", "[dog]"],
+    ["就是哪个同学暴露了自己的厕所坐标？", "[dog]"],
+    ["就是胆小的主播玩恐游才火的快啊😭", "[dog]"],
+    ["属于是没苦硬吃了", "[dog]"],
+    ["工业流程题想恶心你会是真的很恶心", "[捂脸]"],
+    ["已严肃收藏", "[dog]"],
+    ["已吓哭求放过", "[dog]"],
+    ["已知我两天不吃饭，可以攒出一个舰长，那我只要24天不吃饭，不就是一年的舰长了吗？", "[dog]"],
+    ["已经变成一个无趣的大人了", "[dog]"],
+    ["年轻的小脑子就是好用", "[dog]"],
+    ["当时宿舍开和水有关的玩笑都是说石灰水有关的事", "[捂脸]"],
+    ["当时班级运动会3000m没人上，还是我上的", "[dog]"],
+    ["当然是投屏到墙壁上方便看啊", "[dog]"],
+    ["怎么21世纪还有三角贸易啊😭", "[dog]"],
+    ["怎么一股子曹操和华佗既视感？", "[dog]"],
+    ["怎么不敢赌啊你这孩子", "[捂脸]"],
+    ["怎么想要被独占吗", "[dog]"],
     ["怎么样好玩吧？这个冷知识", "[dog]"],
+    ["怎么聊起这么沉重的话题了，民呐桑", "[dog]"],
+    ["怪不得研究室只有一个人", "[dog]"],
+    ["总不可能是人的脚步吧", "[dog]"],
+    ["恐游时间该开始了", "[dog]"],
+    ["想买一个神光棒", "[dog]"],
+    ["意大利面打湿之前也是直的", "[dog]"],
+    ["感觉不管什么食物前加上一个东北两字就会变得量很大而且味道很浓郁😍", "[dog]"],
+    ["感觉这不是一时半会能编出来的", "[dog]"],
     ["感谢B站推流推给我此等萌物", "[dog]"],
+    ["感谢发红包的那两位活神仙", "[dog]"],
     ["懂了好多啊，在听天书", "[捂脸]"],
+    ["懂的人都知道上面全是独立恐怖游戏", "[dog]"],
+    ["成为千舰的路上，你必须要经过这一条路啊", "[dog]"],
+    ["我一眼就看出你不是人！", "[dog]"],
+    ["我不会长大", "[捂脸]"],
+    ["我不信这个小小日麻还能难到我", "[dog]"],
+    ["我不懂v圈还不懂这些吗", "[dog]"],
+    ["我不敢发粉丝群，怕污染一些人的眼睛", "[捂脸]"],
+    ["我不是很清楚，但其实可能是有的，因为除非你用离子对撞机撞一个新元素出来", "[dog]"],
+    ["我义父应该不会买这种游戏", "[捂脸]"],
+    ["我之前听说吐槽催化剂太常见了，你拿一块红砖磨成粉，那都能当催化剂", "[捂脸]"],
+    ["我事先声明，我五音不全而且高音上不去", "[dog]"],
+    ["我什么都不知道喵～", "[dog]"],
+    ["我今天已经做好通宵的准备了", "[dog]"],
+    ["我以前还是一只猫和狗的苦命鸳鸯的故事", "[dog]"],
+    ["我以勾引助手罪逮捕你", "[dog]"],
+    ["我们在啊😭有我们啊😭", "[dog]"],
+    ["我们宿舍一整套三国杀2年没被收", "[dog]"],
+    ["我们宿舍还有3个人一张床过呢", "[dog]"],
+    ["我们这不开空调公寓会变烤炉", "[捂脸]"],
+    ["我再看直播感觉就要挂科了", "[捂脸]"],
+    ["我决定出道了", "[dog]"],
+    ["我出道的话和我联动吧", "[dog]"],
+    ["我到时候破费买几个拍给你们看吧", "[捂脸]"],
+    ["我原本这辈子都不打算给B站充钱了", "[捂脸]"],
+    ["我去，已经开始分割关系了", "[dog]"],
+    ["我去找了一下Pn结的定义，我有点记不太清了，原谅我的好长时间不看书了，有点记不住", "[dog]"],
+    ["我去搜了一下数学期望的计算，周五好像确实是正期望", "[dog]"],
+    ["我去，这不循环一个小时", "[dog]"],
+    ["我又不是神，我也不是医生，不能帮你随便开医嘱啊", "[捂脸]"],
+    ["我又说啥不能说的了？", "[dog]"],
     ["我发现你每次停下来一看就会失败", "[dog]"],
+    ["我只是看一眼就知道这是谁写的，你也来猜猜看吧", "[dog]"],
+    ["我只知道拉普拉斯妖", "[dog]"],
+    ["我只能当人棍了", "[dog]"],
+    ["我可以告诉你什么时候会被吓到", "[dog]"],
+    ["我可以找那种完全不需要大脑的纯吓人的恐怖游戏啊", "[dog]"],
+    ["我可是西海岸奶昔皇帝", "[dog]"],
+    ["我和我之前朋友线下去玩过一个搓盘子的音游", "[dog]"],
+    ["我在工位，闲着没事正在分析摄像头", "[dog]"],
+    ["我在逆向我找到的一个制冷相机", "[dog]"],
+    ["我好伤心啊，你们有什么问题我都尽我所能去回答，我有问题，你们却一直引开话题", "[dog]"],
+    ["我姐之前玩闪耀暖暖有个活动，我天天在上面下五子棋", "[dog]"],
+    ["我对英国的刻板印象是炸鱼薯条", "[捂脸]"],
+    ["我将支付这个好瓜的费用", "[dog]"],
     ["我将熬夜看直播并严肃背诵报告稿子", "[dog]"],
+    ["我将现在学习日麻打法", "[dog]"],
+    ["我将通宵至明天", "[dog]"],
+    ["我少吃两天饭就可以攒出一个舰了", "[dog]"],
+    ["我已经了解了全部", "[dog]"],
+    ["我很纯良正经的", "[dog]"],
     ["我必须立刻找到时间宝石", "[捂脸]"],
-    ["我怎么记得那个才是最早？我记错了？", "[捂脸]"],
+    ["我总算熬到头了", "[dog]"],
+    ["我感觉我的血液现在已经是咖啡和红牛还有魔爪的混合颜色了", "[dog]"],
+    ["我最吊的事迹就是一个14级的歌打到了S", "[dog]"],
     ["我有实时核，所以目前可以多任务", "[dog]"],
+    ["我有鲨鱼，鲸鱼，霸王龙", "[dog]"],
+    ["我未尝不可以不是", "[dog]"],
+    ["我查到了一个很奇异的东西", "[dog]"],
+    ["我每天只能吃一顿啊😭多了就要一天一个舰长了😭", "[dog]"],
+    ["我气的字都打错了", "[dog]"],
+    ["我永远存在你们的心中", "[dog]"],
     ["我没看清，谁再送一个呗", "[dog]"],
-    ["我的好奇心该由谁填补啊", "[捂脸]"],
+    ["我没通关过，我想看作为小天才的你能不能通关", "[dog]"],
+    ["我现在仍然怀疑你到底是不是如你所说的永远16岁", "[捂脸]"],
+    ["我现在有急事去研究药剂了", "[dog]"],
+    ["我现在每天无论如何都坚持吃一顿", "[捂脸]"],
+    ["我甚至考虑单次直播篇幅，特意找了那种篇幅短的", "[dog]"],
+    ["我的token啊😭", "[dog]"],
+    ["我的人气票已经饥渴难耐了", "[dog]"],
+    ["我的好奇心被激发了", "[dog]"],
+    ["我的好奇心该由谁填补啊😭", "[dog]"],
+    ["我的小组成员跟口香糖一样粘着我，不然我高低天天上课看你直播", "[捂脸]"],
+    ["我的棉花糖呢😭😭😭我耗费了无数心血，所撰写的大作啊😭😭😭", "[dog]"],
+    ["我的求知欲啊😭", "[dog]"],
+    ["我的王之力啊😭", "[dog]"],
     ["我的知识在这个直播间好贫瘠啊", "[捂脸]"],
+    ["我的经历很抽象，但很可惜，我记性差基本都记不得了", "[捂脸]"],
+    ["我的被窝五天前是什么样现在还是什么样", "[捂脸]"],
+    ["我的贡献值好赛博朋克啊", "[dog]"],
+    ["我的风餐露宿就是指不租房一个月而已", "[捂脸]"],
+    ["我的麻将天赋我妈一点没遗传给我", "[捂脸]"],
+    ["我看到过一个皮套三个主播用", "[捂脸]"],
+    ["我看有人提督礼送了4公斤的东西", "[捂脸]"],
+    ["我看有人播了一个多月标题还写着新v", "[dog]"],
+    ["我看虚拟主播玩恐怖游戏很大一部分原因是因为有人会被吓哭", "[捂脸]"],
+    ["我看过那种视频，就是脚动出残影那种", "[捂脸]"],
+    ["我看难说，门捷耶夫知道所有元素周期表吗？", "[dog]"],
+    ["我真的没钱上舰了", "[dog]"],
+    ["我突然发现一个非常伟大的人没有到来", "[dog]"],
+    ["我突然发现一件事情，只要我风餐露宿一个月，我就送得起一个总督", "[dog]"],
+    ["我突然很好奇，如果我不断怂恿你把那把剑打碎了，你会怎么样？", "[dog]"],
+    ["我粉丝算R，但是实力在SP到SSP级别，不是谁都能直接盲画板子", "[dog]"],
+    ["我给我的童年回忆up搞了包年充电", "[dog]"],
+    ["我自己买了十公斤去离子水", "[dog]"],
+    ["我自己有两台制冷机，等其中一台做完水冷之后可以拿去玩，制冷效果特别好，77开尔文的", "[dog]"],
+    ["我要变成可爱的小女孩", "[dog]"],
+    ["我觉得不行啊😭😭😭跟你一起出道的都在玩恐怖游戏，你也要啊，不然要落后了😭", "[dog]"],
+    ["我说话从来都是以理性与科学为主", "[dog]"],
     ["我说话已经接近于不可识别了，需要同事转译了", "[dog]"],
     ["我还没说玩什么呢，就拒绝", "[捂脸]"],
+    ["我这地方吃个蛋糕，我接下来五天不用吃饭", "[dog]"],
+    ["我连游戏在哪下都不知道", "[捂脸]"],
+    ["我送的可是高贵的168舰😋😋😋", "[dog]"],
+    ["我都叫你姐姐了，我求你了", "[捂脸]"],
+    ["我都用这么专业的术语了，还搞我", "[dog]"],
+    ["我需要在明天0点前看到这一期切片", "[dog]"],
+    ["？我黑听一下怎么还听到亲亲了，真的假的", "[dog]"],
+    ["或许她真的是矮人之王", "[捂脸]"],
+    ["戴个英雄联盟辛吉德头像或者面具做研究吧", "[dog]"],
+    ["戴口罩，戴头套", "[dog]"],
+    ["所以你们说的是虚拟主播还是虚拟歌姬还是少女乐队啊", "[dog]"],
+    ["所以你们说的雀神就是虚拟主播打麻将？", "[dog]"],
+    ["所以你是又预言到了什么", "[dog]"],
+    ["所以您也要光速毕业吗😭😭😭", "[dog]"],
+    ["所以我就开始疯狂搜虚拟主播玩恐怖游戏的视频", "[dog]"],
+    ["才一个小时嘛，看很不看重我们的", "[dog]"],
+    ["打麻将总不会是区了吧？", "[捂脸]"],
+    ["技多不压身，宝贝", "[dog]"],
+    ["投了就不许下播了噢", "[dog]"],
+    ["拉普拉斯不是假想智能体掌握宇宙所有粒子状态，即可推知过去未来，象征经典决定论吗", "[dog]"],
     ["拜拜，待我生活费再次降临之时", "[dog]"],
+    ["按知乎的说法，宇宙热寂后只剩下铁需要一个特定条件，那就是在质子不衰变的情况下", "[dog]"],
+    ["换个游戏吧，你打的难受，我们看看也挺难受的", "[捂脸]"],
+    ["换我上去就六把剑梭哈到底", "[dog]"],
+    ["提督都不行，那总督呢", "[dog]"],
+    ["搞个从夯到拉的榜单", "[dog]"],
+    ["操碎了心啊，我", "[捂脸]"],
+    ["放在五个月前都不用课本，我都可以给你讲", "[捂脸]"],
+    ["敲碎了，明天还开播吗？", "[dog]"],
+    ["既然是永远16岁的美少女吗", "[dog]"],
+    ["早就说过不是妈妈了", "[dog]"],
+    ["早点发时期我曾任职4个班级职位，当时班里没了我就会停摆", "[dog]"],
+    ["明天化学小课堂，终于轮到我的主场了", "[dog]"],
+    ["明天早八，今天又是不眠之夜", "[捂脸]"],
+    ["是否可以把你刚刚的话语理解为一种营销手段", "[dog]"],
+    ["是无敌人气票大王，我们有救了", "[dog]"],
+    ["是的，惩罚你播恐怖游戏", "[dog]"],
+    ["是要担心一些事情，但也没必要担心这些", "[dog]"],
+    ["曾经用三块筹码赢下全局", "[dog]"],
+    ["最后由我们宿舍舍长1v3获胜", "[捂脸]"],
+    ["有也没关系，千万不要爆出来就好", "[dog]"],
     ["有些化学搞不出来东西需要物理", "[捂脸]"],
-    ["有人能给一下关键词吗？我去AI搜索一下", "[dog]"],
+    ["有人就是喜欢被吓到时的肾上腺素", "[dog]"],
+    ["有什么元素可以吃吗？", "[dog]"],
+    ["有什么只发光不发热的元素吗？", "[dog]"],
+    ["有什么只发热不发光的元素吗？", "[dog]"],
+    ["有没有人告诉我这波要怎样才可以翻盘？", "[dog]"],
+    ["有眼光，有品位，我的兄弟", "[dog]"],
+    ["有种精神控制的感觉诶🤔", "[dog]"],
+    ["朋友们已经汗流浃背了", "[捂脸]"],
+    ["本体出来了，分身下播吧", "[dog]"],
+    ["来下点联机恐怖游戏吧😋", "[dog]"],
+    ["来个人借我一电池啊", "[dog]"],
+    ["来个惊天大逆转有感觉吗", "[dog]"],
+    ["来人把圣经记下来!", "[dog]"],
+    ["来南极就能顺便来澳大利亚了", "[dog]"],
+    ["来点研究生压力", "[dog]"],
+    ["根本不存在动漫里面的美女老师", "[dog]"],
+    ["梭哈是一种指挥", "[dog]"],
+    ["比如说帮打号，掉分又掉钱", "[dog]"],
+    ["毕竟两极地区出什么意外都很正常", "[dog]"],
+    ["水友啊，有水友还怕没有节目效果吗", "[dog]"],
     ["求你了？此时此刻，你莫不是在说笑吧", "[dog]"],
+    ["汉堡王圣诞节出了个薄荷巧克力口味的pie，味道好奇特啊", "[dog]"],
+    ["汉堡跟个马卡龙一样", "[捂脸]"],
+    ["没事，收留一个人还是行的，我就勉为其难的帮大家承受了", "[捂脸]"],
+    ["没事的，没事的，藏好就行", "[dog]"],
+    ["没写保质期，那更危险啊，直接丢掉", "[dog]"],
+    ["没错，活体CPU，", "[dog]"],
+    ["海豹作为应急食品可是上上等", "[dog]"],
+    ["海豹可爱，让海豹来播吧", "[dog]"],
+    ["海豹捏捏给我看看喵～", "[dog]"],
+    ["温馨吗我怎么总感觉后面要有什么展开", "[dog]"],
+    ["游戏场再次出事故", "[dog]"],
+    ["游戏没有planB", "[dog]"],
+    ["火柴头披个白大褂呗", "[dog]"],
+    ["炒股不是说退就能退的啊", "[dog]"],
+    ["点原来是不合法吗？", "[dog]"],
+    ["点外卖，外卖员让海豹吃", "[dog]"],
+    ["热度也是不得不蹭了一环", "[dog]"],
+    ["热门之后弹幕概率刷怪", "[dog]"],
+    ["特别发癫的关小黑屋", "[dog]"],
+    ["狠狠的说阿姨坏话", "[dog]"],
+    ["狩猎中 勿扰", "[dog]"],
+    ["猜猜青铜到底是什么啊", "[dog]"],
+    ["猫咪有危险！移形换位", "[dog]"],
+    ["玩二游从不充钱之人在此", "[dog]"],
+    ["玩街霸六我已经可以遇见到她连走路都走不会的场景了", "[捂脸]"],
+    ["现在不是流不流派啊，不梭就是死啊", "[dog]"],
+    ["现在只差一个流汗黄豆", "[dog]"],
+    ["现在只能加急赶论文了😭", "[dog]"],
     ["现在就是决定命运的时刻", "[dog]"],
+    ["现在敢催眠，待会敢干什么我都不敢想", "[dog]"],
+    ["现在除了早八又多了一个早起的理由", "[捂脸]"],
+    ["现在除了梭哈，不知道该怎么赢", "[捂脸]"],
+    ["生物课代表难逃的责任啊😭", "[dog]"],
+    ["百岁山和屈原有什么共同点", "[dog]"],
+    ["目前也算解决了，如何不用硅元素也能造出半导体的问题，但是比较难评", "[dog]"],
+    ["直播间只有我是纯良吗...好绝望", "[捂脸]"],
+    ["直播间送红包的都是我爹", "[dog]"],
+    ["？？？直播间都在说什么啊😭", "[dog]"],
+    ["直播间重力太重了", "[捂脸]"],
     ["看不完，喂给AI让他帮你总结一下", "[dog]"],
+    ["看不懂，但感觉好厉害", "[捂脸]"],
+    ["看这些串子时间串好有意思啊，可惜我不会串", "[dog]"],
+    ["真想吓你们我直接发瞬发鬼图了", "[dog]"],
+    ["真的吗？会一辈子播下去吗？", "[dog]"],
+    ["真的已经是句句爆啊", "[dog]"],
+    ["睡个觉给我小腿睡抽筋了，现在走路跛脚", "[捂脸]"],
+    ["瞎说什么大实话", "[dog]"],
+    ["知道是高仿，但真开播了", "[dog]"],
+    ["矮人之书，其实矮人看不了，因为矮人之书太高了", "[dog]"],
+    ["破喉咙，破喉咙", "[dog]"],
+    ["确实，底边是没有这种困扰的", "[dog]"],
     ["磁场如何产生磁力就去翻高中课本吧", "[dog]"],
+    ["种草莓有风险，要谨慎", "[dog]"],
+    ["空悲切啊😭我全忘了", "[dog]"],
     ["第一个飞升者已经出现了", "[dog]"],
+    ["第三个隔间有一条黄金巨蟒", "[dog]"],
+    ["第二天有早八我都通宵的", "[捂脸]"],
+    ["等会杂谈我要发力了", "[dog]"],
+    ["等着到时候水友赛被我打爆吧", "[dog]"],
+    ["红sc不是虚空提督吗🤔", "[dog]"],
+    ["红包又在发力", "[dog]"],
+    ["红包抢到最大的礼物，然后跑路了", "[捂脸]"],
+    ["红包空包来的 不玩了😡😡😡", "[dog]"],
+    ["给你们讲个非常好玩的小故事", "[dog]"],
     ["网上的面子都是自己给的，你说自己什么学历都可以啊", "[dog]"],
+    ["羡慕化学老师 女同学 女室友 小猫咪", "[dog]"],
+    ["群众里面好像有坏人", "[dog]"],
+    ["老师的教资一闪一闪的是要进化了吗", "[dog]"],
+    ["老资历跌跟头了", "[dog]"],
+    ["考完还要卡deadline补作业", "[dog]"],
+    ["耳机+最后一排啊，孩子", "[dog]"],
+    ["胆小更要播恐怖游戏才能火啊", "[dog]"],
+    ["背书背到死", "[dog]"],
     ["胜利的方程式已然书写，你还不明白吗？", "[dog]"],
+    ["能玩点简单好懂的游戏吗😭😭😭", "[dog]"],
+    ["脊椎没保护，那就等明天吧", "[dog]"],
+    ["脱敏跳杀之人在此", "[dog]"],
+    ["至今不知道碱碱的是什么意思", "[捂脸]"],
+    ["芥末甚至挂壁", "[捂脸]"],
+    ["英国街头你能见到中国餐厅，意大利餐厅等等，唯独没有叫英国餐厅的", "[dog]"],
+    ["薯片包装里充的气体是啥来着", "[dog]"],
     ["行吧，只能勉为其难，让我游戏大王出手了", "[dog]"],
+    ["补药啊😭我明天不想上早八", "[捂脸]"],
+    ["被同担的学识吓哭了", "[捂脸]"],
+    ["被小团体吓哭了", "[dog]"],
+    ["被阿姨把这个月一半的生活费爆了 我去", "[dog]"],
+    ["要是你能克服恐惧，去玩恐怖游戏，一定会大火的", "[dog]"],
     ["要是我的每个盲盒都能开出最大奖就好了", "[dog]"],
+    ["要是我能出的话，我就玩一辈子B站", "[dog]"],
+    ["解放啦 终于可以开声音了😭", "[dog]"],
+    ["话说唱歌唱的难听的直播间会有人来看吗？", "[dog]"],
     ["语文，很神奇吧？", "[dog]"],
+    ["说不定就找到适合的那个或者那些人了呢", "[dog]"],
+    ["说实话啊🤔说实话，不管哪个虚拟主播的小故事都看的我尬到抠脚", "[捂脸]"],
+    ["说实话，换作现实世界的人跟我说这件事情，我肯定会嘲讽他的，因为太假了", "[捂脸]"],
+    ["说实话，看力竭了😭", "[dog]"],
+    ["谁在打字的时候莫名其妙会编出这么有理有据的话呀？", "[捂脸]"],
+    ["谁家大课有这么可爱的老师和同学？", "[dog]"],
+    ["谁说我只有一个了？", "[dog]"],
     ["贫穷终究是限制了我的想象力", "[捂脸]"],
+    ["贴一次，病情加重一次。", "[dog]"],
+    ["资源全砸打水漂两次后我就丧失玩二游的欲望了", "[捂脸]"],
+    ["赔了我100多的麦当劳儿童餐", "[捂脸]"],
     ["赢到裤衩子都不剩了", "[捂脸]"],
+    ["赶紧来个正常的切片man，这切了肯定火", "[dog]"],
+    ["超人的母星氪星爆炸过后的碎片", "[捂脸]"],
+    ["跑调也是节目效果啊", "[dog]"],
+    ["跟科考站研究的离奇生物斗智斗勇", "[dog]"],
+    ["还好我是好孩纸", "[dog]"],
+    ["还差7个有缘人", "[dog]"],
+    ["还敢说，不怕打不开B站吗？", "[dog]"],
+    ["还有余情未了环节？", "[dog]"],
+    ["还有善良人格吗？", "[dog]"],
+    ["还有成为枕头被子，真的不是变态吗", "[捂脸]"],
+    ["还有曹贼环节？", "[dog]"],
+    ["还有未来视", "[dog]"],
+    ["？还能负距离", "[dog]"],
+    ["还记得我以前玩p4g的时候，经常熬夜玩，结果睡着了，起来存不了档", "[捂脸]"],
+    ["这世上，多了一个伤心的人", "[dog]"],
+    ["这东西很常见，但生物圈不常见", "[dog]"],
+    ["这个券抢了，该不会能在别的直播间用吧？", "[捂脸]"],
+    ["这个有问必回真圣人吧", "[dog]"],
+    ["这么喜欢毛茸茸吗？", "[dog]"],
+    ["这什么痴汉判定表啊", "[捂脸]"],
+    ["这什么逆天问题？", "[dog]"],
+    ["这可就更不敢说了", "[dog]"],
+    ["这年头睡觉都要被驱赶吗？", "[dog]"],
+    ["这年头还找得到像我这么贴心的助手吗？", "[dog]"],
+    ["这是变态，打住打住", "[捂脸]"],
+    ["这是喜不喜欢的问题吗", "[dog]"],
+    ["这是我们可以看的吗？", "[dog]"],
+    ["这是能说的吗，再多说点", "[dog]"],
+    ["这是要养粉的意思吗？", "[dog]"],
+    ["这期的直播回放在未来将成为圣经", "[dog]"],
+    ["这游戏就是一个字，赌，你不敢赌是不可能成功的呀", "[dog]"],
     ["这游戏我快10000年没玩过了", "[dog]"],
+    ["这游戏的玩法难道不是赌一把，然后从头打到尾吗？🤔", "[dog]"],
+    ["这种口味的饮料和泡泡糖味冰淇淋没有本质区别", "[dog]"],
+    ["这种游戏不就听个响吗", "[dog]"],
     ["这种煽情的东西我看不得呀", "[捂脸]"],
     ["这种高精尖设备怎么可能独自一人手搓呀？", "[dog]"],
+    ["这能不爱听的也是神人了", "[dog]"],
+    ["这能忘也是神人了", "[dog]"],
+    ["这能输的来了", "[捂脸]"],
+    ["追击恐游，压力全程拉满", "[dog]"],
+    ["逛遍无数贴吧，翻遍无数steam评论的大作", "[dog]"],
+    ["遇见心动的直接购入吧🥰", "[dog]"],
+    ["那不赛博粘鼠板吗", "[dog]"],
+    ["那个并非我，没有全量匹配成功", "[dog]"],
+    ["那个机器带驱动板50包邮给你？我有两台恒温器其实", "[dog]"],
+    ["那你难道就不呼吸了么？", "[捂脸]"],
+    ["那可以研究研究让海豹说话吗？", "[dog]"],
+    ["那在等外卖的时候，点份外卖等外卖吧", "[dog]"],
+    ["那封信写了我3天啊", "[捂脸]"],
     ["那就好，继续讲我听不懂的小课堂吧", "[捂脸]"],
     ["那我还说地球上所有生物都是被一道道雷劈出来的呢", "[dog]"],
+    ["那我这时候受到强烈刺激的话就会产生空穴，引起电子之间流动", "[dog]"],
+    ["那我这辈子就化身为鬼缠住你", "[dog]"],
     ["那是当然，但是规则是用来打破的", "[dog]"],
+    ["那直播睡一会吧", "[dog]"],
+    ["那种反手取关加退出粉丝团的最狠了", "[dog]"],
     ["那能不能背一遍元素周期表", "[dog]"],
+    ["邻家小孩已经被我吓脱敏了", "[dog]"],
+    ["都好可怕，海豹可爱，不要吃", "[dog]"],
     ["都是啥啊，怎么感觉全员谜语人", "[捂脸]"],
+    ["都是谁说大学生事情少的？", "[dog]"],
+    ["闲鱼还能买到f35a的挡风玻璃呢", "[捂脸]"],
+    ["阿姨只想爆我米 我怀疑", "[dog]"],
+    ["阿姨的大手，你想象不到", "[dog]"],
+    ["除非你是托尼斯塔克", "[dog]"],
+    ["难吃到爆炸", "[捂脸]"],
+    ["难说难说，我是修练百年化身为人的妖", "[dog]"],
     ["非常简单，就是品相比较随缘", "[dog]"],
-    ["？？？直播间都在说什么啊", "[捂脸]"]
+    ["顶多就是切一个一个小时的感冒喷嚏合集", "[dog]"],
+    ["领域展开，qq空间", "[dog]"],
+    ["风浪越大鱼越贵啊", "[dog]"],
+    ["饭还是可以照吃的，就是得找一家人住", "[dog]"],
+    ["骗你的，我其实写了另外一封棉花糖，但是发不出去", "[dog]"],
+    ["高僧预测失败了", "[捂脸]"],
+    ["黑咖啡当水来喝的人是这样子的", "[dog]"]
   ]);
   const sourceDrafts=new Map();
-  const quoteHistoryKey='quote-history-v2',quoteCacheKey='curated-quote-catalog-v1';
-  const quoteIds=new Set(Array.from(quoteBook.keys(),compact));
+  const quoteHistoryKey='quote-history-v2';
+  let quoteIds=new Set(Array.from(quoteBook.keys(),compact));
   const knownQuoteHistory=new Set();
   const quoteCheckInterval=15*60*1000;
-  let lastQuote='',catalogTask=null;
+  let lastQuote='',catalogTask=null,lastCatalogCheck=0;
+  let quoteRelease='2.6.7';
   class QuoteShelfEmpty extends Error {}
   function resetQuoteRoom(){sourceDrafts.clear();lastQuote='';}
   function mergeQuoteIds(used,ids){
-    if(Array.isArray(ids))for(const id of ids)used.add(id);
+    if(Array.isArray(ids))for(const id of ids)if(quoteIds.has(id))used.add(id);
   }
   function readQuoteHistory(){
     mergeQuoteIds(knownQuoteHistory,GM_getValue(quoteHistoryKey,[]));
@@ -1358,7 +1893,7 @@ label.lbl,summary{display:block;font-size:13px;font-weight:620;color:var(--ink);
       mergeQuoteIds(knownQuoteHistory,local);
     }catch{}
     const previous=GM_getValue('last-drawn-quote-v1','');
-    if(typeof previous==='string'&&previous)knownQuoteHistory.add(compact(previous));
+    if(typeof previous==='string'&&previous)mergeQuoteIds(knownQuoteHistory,[compact(previous)]);
     return new Set(knownQuoteHistory);
   }
   function rememberQuote(used){
@@ -1372,35 +1907,65 @@ label.lbl,summary{display:block;font-size:13px;font-weight:620;color:var(--ink);
     for(const id of quoteIds)if(!used.has(id))remaining++;
     el('quoteHelp').textContent='精选 '+quoteIds.size+' 条 · 未抽 '+remaining+' 条';
   }
-  function applyCatalog(value){
-    if(!value||value.version!==1||!Array.isArray(value.quotes)||value.quotes.length>20000)return;
-    for(const row of value.quotes){
-      if(!Array.isArray(row)||row.length!==2)continue;
+  function newerQuoteRelease(value){
+    const format=/^(?:0|[1-9]\d{0,6})(?:\.(?:0|[1-9]\d{0,6})){2}$/;
+    if(typeof value!=='string'||!format.test(value))return false;
+    const current=quoteRelease.split('.').map(Number);
+    const next=value.split('.').map(Number);
+    for(let i=0;i<3;i++)if(next[i]!==current[i])return next[i]>current[i];
+    return false;
+  }
+  function readReleaseFile(file,headerOnly=false){
+    return new Promise((resolve,reject)=>{
+      GM_xmlhttpRequest({method:'GET',url:releaseFiles+file,anonymous:true,timeout:10000,
+        headers:headerOnly?{Range:'bytes=0-1023'}:{},
+        onload:response=>{
+          const body=response.responseText;
+          if(typeof body!=='string'||(response.status!==200&&!(headerOnly&&response.status===206))||(!headerOnly&&body.length>2000000)){
+            reject(Error('精选更新文件不可用'));return;
+          }
+          resolve(headerOnly?body.slice(0,1024):body);
+        },onerror:reject,ontimeout:reject,onabort:reject});
+    });
+  }
+  async function refreshQuoteCatalog(){
+    const data=JSON.parse(await readReleaseFile('quotes.json'));
+    if(data?.version!==1||!newerQuoteRelease(data.release)||!Array.isArray(data.quotes)||
+       !data.quotes.length||data.quotes.length>20000||typeof data.sha256!=='string'||!/^[0-9a-f]{64}$/.test(data.sha256))return;
+    const header=await readReleaseFile('shentong-wheel.user.js',true);
+    const proof=header.match(/^\/\/ reviewed-quotes (\d+\.\d+\.\d+) ([a-f0-9]{64})\r?$/m);
+    if(!header.startsWith('// ==UserScript==')||!/^\/\/ @namespace\s+urn:shentong-wheel:live\r?$/m.test(header)||
+       !proof||proof[1]!==data.release||proof[2]!==data.sha256)return;
+    const binary=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(data.quotes)));
+    const digest=Array.from(new Uint8Array(binary),byte=>byte.toString(16).padStart(2,'0')).join('');
+    if(digest!==data.sha256)return;
+    const book=new Map(),ids=new Set();
+    for(const row of data.quotes){
+      if(!Array.isArray(row)||row.length!==2)return;
       const [text,ending]=row;
-      if(typeof text!=='string'||text.length>120||!['[dog]','[捂脸]'].includes(ending)||/[\r\n<>{}\[\]@＠]/u.test(text)||unsafe(text))continue;
+      if(typeof text!=='string'||text.length>120||!['[dog]','[捂脸]'].includes(ending)||/[\r\n<>{}\[\]@＠]/u.test(text)||unsafe(text))return;
       const id=compact(text);
-      if(id.length<3||quoteIds.has(id))continue;
-      quoteBook.set(text,ending);quoteIds.add(id);
+      if(id.length<3||ids.has(id))return;
+      ids.add(id);book.set(text,ending);
     }
+    quoteBook=book;quoteIds=ids;quoteRelease=data.release;
+    for(const id of knownQuoteHistory)if(!ids.has(id))knownQuoteHistory.delete(id);
+    if(sourceDrafts.has('quotes')&&!book.has(sourceDrafts.get('quotes').text))sourceDrafts.delete('quotes');
+    if(lastQuote&&!book.has(lastQuote)){
+      lastQuote='';
+      if(usingQuotes()){
+        sourceRevision++;revision++;cancelBurst=true;
+        el('draft').value='';draftRoom='';receipt=null;showParts([]);renderPrimary();
+        status('精选库已更新，请重新抽取。');
+      }
+    }
+    renderQuoteTotal();
   }
   function checkQuoteCatalog(){
     if(catalogTask)return catalogTask;
-    async function check(){
-      applyCatalog(GM_getValue(quoteCacheKey,null));
-      if(Date.now()-(Number(GM_getValue('quote-catalog-check-v1',0))||0)<quoteCheckInterval)return;
-      GM_setValue('quote-catalog-check-v1',Date.now());
-      // Static public data only. This request does not include the room or any API credentials.
-      const value=await new Promise((resolve,reject)=>{
-        GM_xmlhttpRequest({method:'GET',url:releaseFiles+'quotes.json',anonymous:true,timeout:8000,
-          onload:r=>{try{if(r.status!==200||typeof r.responseText!=='string'||r.responseText.length>2000000)throw Error();resolve(JSON.parse(r.responseText));}catch(e){reject(e);}},
-          onerror:reject,ontimeout:reject,onabort:reject});
-      });
-      if(value?.version===1&&Array.isArray(value.quotes)&&value.quotes.length<=20000){
-        applyCatalog(value);GM_setValue(quoteCacheKey,value);renderQuoteTotal();
-      }
-    }
-    const run=navigator.locks?.request?navigator.locks.request('shentong-quote-catalog',check):check();
-    catalogTask=run.catch(()=>{}).finally(()=>{catalogTask=null;});
+    if(Date.now()-lastCatalogCheck<quoteCheckInterval)return Promise.resolve();
+    lastCatalogCheck=Date.now();
+    catalogTask=refreshQuoteCatalog().catch(()=>{}).finally(()=>{catalogTask=null;});
     return catalogTask;
   }
   // IndexedDB serializes the history read and write across room renderers.
@@ -1461,11 +2026,12 @@ label.lbl,summary{display:block;font-size:13px;font-weight:620;color:var(--ink);
     return splitMessage(text,limit(),null,quoteBook.get(text));
   }
   async function drawQuote(s){
-    const before=quoteIds.size,refresh=checkQuoteCatalog();
+    const before=quoteRelease,refresh=checkQuoteCatalog();
     const draw=async()=>{
       const {quote,used}=await withQuoteTransaction(history=>{assertCurrent(s);return chooseQuote(history);});
       rememberQuote(used);
       assertCurrent(s);
+      if(!quoteBook.has(quote.text))throw new QuoteShelfEmpty('精选库已更新。');
       lastQuote=quote.text;draftRoom=roomId();receipt=null;
       el('draft').value=quote.text;showParts(quote.parts);applyMode();renderQuoteTotal(used);
       status('已抽取语录。');
@@ -1477,20 +2043,30 @@ label.lbl,summary{display:block;font-size:13px;font-weight:620;color:var(--ink);
     catch(error){
       if(!(error instanceof QuoteShelfEmpty))throw error;
       await refresh;
-      if(quoteIds.size===before)throw error;
+      if(quoteRelease===before)throw error;
       await claim();
     }
   }
   function chooseQuote(used){
-    const eligible=[],blocked=roomNames(),cap=limit();
-    for(const [text,ending] of quoteBook){
-      if(!allowedQuote(text,blocked)||text.length>cap*3)continue;
-      try{eligible.push({text,parts:splitMessage(text,cap,null,ending)});}catch{/* The sentence cannot fit in this room. */}
+    const blocked=roomNames(),cap=limit(),fresh=[],seen=[];
+    for(const entry of quoteBook){
+      if(entry[0].length>cap*3)continue;
+      (used.has(compact(entry[0]))?seen:fresh).push(entry);
     }
-    if(!eligible.length)throw new QuoteShelfEmpty('本房暂无符合字数和称呼要求的原句。');
-    const pool=eligible.filter(item=>!used.has(compact(item.text)));
-    if(!pool.length)throw new QuoteShelfEmpty('本房可用原句已抽完，等待语库更新。');
-    return pool[Math.floor(Math.random()*pool.length)];
+    function prepare([text,ending]){
+      if(!allowedQuote(text,blocked))return null;
+      try{return {text,parts:splitMessage(text,cap,null,ending)};}catch{return null;}
+    }
+    while(fresh.length){
+      const index=Math.floor(Math.random()*fresh.length);
+      const candidate=fresh[index];
+      fresh[index]=fresh[fresh.length-1];
+      fresh.pop();
+      const quote=prepare(candidate);
+      if(quote)return quote;
+    }
+    if(seen.some(prepare))throw new QuoteShelfEmpty('本房可用原句已抽完，等待语库更新。');
+    throw new QuoteShelfEmpty('本房暂无符合字数和称呼要求的原句。');
   }
   async function submitQuote(s,send){
     assertCurrent(s);
@@ -1518,10 +2094,10 @@ label.lbl,summary{display:block;font-size:13px;font-weight:620;color:var(--ink);
     for(const button of el('contentMode').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.mode===contentMode));
     host.toggleAttribute('data-quotes',local);
     if(local){
-      applyCatalog(GM_getValue(quoteCacheKey,null));renderQuoteTotal();void checkQuoteCatalog();
+      renderQuoteTotal();void checkQuoteCatalog();
       withQuoteTransaction().then(()=>{if(usingQuotes())renderQuoteTotal();}).catch(()=>{});
     }
-    el('quoteHelp').hidden=!local;
+    el('quoteSettings').hidden=!local;
     el('draft').readOnly=local;
     el('draft').placeholder=local?'抽取后在这里预览':'生成后可编辑';
     el('pace').options[1].textContent=local?'最快 · 有新消息即抽':'最快 · 生成即发';
@@ -2172,7 +2748,6 @@ label.lbl,summary{display:block;font-size:13px;font-weight:620;color:var(--ink);
     'provider':receiveProvider,
     'content-mode-v1':setContentMode,
     [quoteHistoryKey]:ids=>{mergeQuoteIds(knownQuoteHistory,ids);if(usingQuotes())renderQuoteTotal();},
-    [quoteCacheKey]:value=>{applyCatalog(value);if(usingQuotes())renderQuoteTotal();},
     'mix-v2':value=>{
       if(Array.isArray(value)&&value.length===3&&value.every(v=>Number.isFinite(v)&&v>=0)&&Math.abs(value.reduce((a,b)=>a+b,0)-1)<1e-6){weights=value.slice();drawMix();}
     },
@@ -2208,10 +2783,10 @@ label.lbl,summary{display:block;font-size:13px;font-weight:620;color:var(--ink);
           const error=await busy(()=>generateOne(true),run);
           if(autoRun===run&&error instanceof QuoteShelfEmpty){
             el('autoState').textContent=error.message;
-            const version=quoteBook.size;
+            const version=quoteRelease;
             await checkQuoteCatalog();
             // Stay armed for a curated update; the pause is interruptible when the room stops.
-            for(let i=0;i<60&&autoRun===run&&version===quoteBook.size;i++)await delay(1000);
+            for(let i=0;i<60&&autoRun===run&&version===quoteRelease;i++)await delay(1000);
             if(autoRun===run)consumed=0;
           }else if(autoRun===run&&error)stopAuto('本房自动已暂停 · '+error.message);
           continue;
@@ -2266,6 +2841,9 @@ label.lbl,summary{display:block;font-size:13px;font-weight:620;color:var(--ink);
     if(autoRun){stopAuto('本房自动已停止');status('本房自动已停止。');return;}
     return startAuto();
   };
+  // Discard the two obsolete settings before entering any saved content mode.
+  if(GM_getValue('curated-quote-catalog-v1',null)!==null)GM_setValue('curated-quote-catalog-v1',null);
+  if(GM_getValue('quote-other-rooms-v1',false))GM_setValue('quote-other-rooms-v1',false);
   el('contentMode').addEventListener('click',event=>{
     const next=event.target.closest('button[data-mode]')?.dataset.mode;
     if(!next||next===contentMode)return;
